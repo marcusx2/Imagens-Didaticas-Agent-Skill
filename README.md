@@ -15,7 +15,7 @@ O ImageGen integrado ao Codex cria as ilustrações, os diagramas e os textos da
 
 - **Planejamento.** Define o que o aluno precisa conseguir explicar e usa a referência indicada para decidir até onde detalhar cada tópico.
 - **Produção.** Gera blocos ilustrados e os reúne em uma prancha proporcional, com símbolos consistentes e legendas úteis. Usa como referência mínima o tamanho da tela em pixels e entrega em JPG por padrão.
-- **Auditoria.** Reavalia figuras, setas, textos, hierarquia, proporção, encaixes e fidelidade à fonte. Descreve os achados e deixa as correções para a etapa de edição.
+- **Auditoria.** Reavalia figuras, setas, textos, hierarquia, proporção, encaixes e fidelidade à fonte. Apresenta as correções necessárias em ordem de prioridade e as melhorias em separado.
 
 ## Exemplos de pedidos
 

@@ -18,5 +18,12 @@ Inicie cada auditoria com uma leitura independente e exaustiva da versão atual,
 
 ## Relate os achados
 
-- Apresente os erros e pontos de melhoria localizados, com a consequência para o entendimento. Informe o que ficou sem verificação quando faltar acesso ou evidência. Use a quantidade de achados reais como medida do retorno.
-- Quando pedido, faça o plano de correção ligando cada achado à mudança e à sua verificação. Para problemas recorrentes, compare as tentativas, identifique por que a solução falhou e confira se a nova abordagem resolve também os efeitos nos blocos vizinhos.
+Organize o relatório em **Correções necessárias** e **Melhorias**. Em cada achado, localize a região, descreva o que a imagem mostra e explique o efeito para o leitor.
+
+- **Correções necessárias** resolvem um erro, uma omissão dentro do recorte ou um problema de leitura. Classifique cada correção pelo impacto na compreensão, na fidelidade à fonte ou na legibilidade. Apresente primeiro as de prioridade alta, depois as médias e, por fim, as baixas. O esforço de edição pode orientar o plano de trabalho.
+  - **Alta.** Ensina uma regra incorreta, omite uma condição decisiva ou impede a leitura de um trecho essencial. Em um manual fictício de uma brinquedoteca, seria uma seta que manda guardar um brinquedo incompleto em vez de encaminhá-lo à revisão.
+  - **Média.** A ideia central está correta, mas uma lacuna ou ambiguidade dificulta entender uma etapa ou distinguir casos. Na mesma cena, seria mostrar a conferência das peças e deixar incerto qual ficha deve ser preenchida quando falta uma peça.
+  - **Baixa.** Há um erro objetivo e localizado, com efeito pequeno na leitura, como um erro de grafia em um rótulo cujo referente continua claro.
+- **Melhorias** tornam mais clara ou fácil de consultar uma explicação já correta e legível. Indique o ajuste e seu benefício. Por exemplo, aproxime a ficha da cena que mostra seu preenchimento. Apresente as melhorias sem rótulo de prioridade.
+
+Se faltar acesso ou evidência, indique brevemente o trecho que ficou sem verificação. Se não houver achados, diga isso em uma frase. Quando o usuário pedir um plano de correção, ligue cada achado à mudança e à forma de verificá-la. Para problemas recorrentes, compare as tentativas, identifique por que a solução falhou e confira os efeitos nos blocos vizinhos.
