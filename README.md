@@ -13,13 +13,13 @@ O ImageGen integrado ao Codex cria as ilustrações, os diagramas e os textos da
 
 ## Como a skill trabalha
 
-- **Planejamento.** Identifica o que o aluno precisa conseguir explicar, organiza os tópicos por importância e transforma conceitos e relações em cenas ou diagramas.
+- **Planejamento.** Define o que o aluno precisa conseguir explicar e usa a referência indicada para decidir até onde detalhar cada tópico.
 - **Produção.** Gera blocos ilustrados e os reúne em uma prancha proporcional, com símbolos consistentes e legendas úteis. Usa como referência mínima o tamanho da tela em pixels e entrega em JPG por padrão.
 - **Auditoria.** Reavalia figuras, setas, textos, hierarquia, proporção, encaixes e fidelidade à fonte. Descreve os achados e deixa as correções para a etapa de edição.
 
 ## Exemplos de pedidos
 
-- “Use $imagens-didaticas para planejar uma prancha a partir do manual fictício de uma biblioteca itinerante. Mostre empréstimos e devoluções como blocos dentro do capítulo de atendimento.”
+- “Use $imagens-didaticas para planejar uma prancha a partir do manual fictício de uma biblioteca itinerante. Use o nível de detalhe da prancha de referência e mantenha cada item numerado ligado à cena que o explica.”
 - “Use $imagens-didaticas para gerar as imagens do plano aprovado em blocos separados. Entregue o conjunto quando estiver pronto.”
 - “Use $imagens-didaticas para fazer uma auditoria exaustiva desta prancha. Verifique se cada figura e seta ensina o que o texto descreve. Quero somente os achados.”
 

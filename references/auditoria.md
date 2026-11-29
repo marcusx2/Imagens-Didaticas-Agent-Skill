@@ -1,26 +1,22 @@
 # Auditoria
 
-Comece cada auditoria com uma leitura independente da versão atual, imagem por imagem e bloco a bloco. Examine o conjunto completo e cada elemento, inclusive os que já foram aprovados. Aplique um recorte menor ou uma revisão mais breve quando o usuário o pedir expressamente.
+Inicie cada auditoria com uma leitura independente e exaustiva da versão atual, imagem por imagem e bloco a bloco, inclusive nos trechos já aprovados. Adote um recorte menor ou uma revisão mais breve quando o usuário pedir. Em revisão localizada, inclua os encaixes imediatos.
 
-## Examine o arquivo e as fontes
+## Confira fonte, cobertura e arte
 
-1. Abra a versão efetiva para inspeção. Leia a prancha inteira e, depois, confira cada região e seus encaixes em escala suficiente para ver texto, ponta de seta e sobreposição. Quando o pedido tratar do JPG, examine o JPG. Use o mestre para elucidar problemas da exportação ou orientar uma futura correção.
-2. Monte um inventário do recorte. Inclua introdução, hierarquia, grupos, cartões, subitens, figuras, tabelas, legendas, rótulos, setas e junções. Associe cada região à fonte, ao plano ou à decisão do usuário que permite verificá-la.
-3. Confira a cobertura com a fonte e o material que deve ser preservado. Em cada grupo condensado, localize a contribuição das subseções que ele reúne. Quando houver pedido de redação literal, confira as palavras, a edição e o vínculo da citação com a figura.
-4. Registre internamente o que foi inspecionado, os achados e sua localização. Registre também partes indisponíveis ou ilegíveis. Após a leitura independente, use auditorias anteriores para comparar a evolução dos problemas e localizar regressões. Declare a auditoria concluída no recorte somente depois de inspecionar o inventário inteiro.
+1. Abra a versão efetiva. Veja o conjunto e percorra cada região na escala em que textos, setas e sobreposições são legíveis. Se o pedido tratar do JPG, examine o JPG e use o mestre para investigar artefatos de exportação.
+2. Refaça o inventário pelo recorte, pela fonte e pelas referências de profundidade. Use o plano como apoio. Compare os itens no menor nível definido em [Planejamento](planejamento.md#defina-escopo-e-profundidade), incluindo alíneas, números subordinados e condições quando abrangidos pelo recorte. Para cada um, localize a explicação na prancha, inclusive quando várias partes compartilham uma cena. Identifique omissões, fusões que apagam distinções e requisitos deslocados de seu contexto. Confira edição, redação e vínculo visual dos trechos que devem ser literais.
+3. Registre o que inspecionou, onde estão os achados e quais elementos ficaram indisponíveis ou ilegíveis. Depois da leitura independente, use auditorias anteriores para verificar recorrência, regressões e evolução. Declare a cobertura concluída depois de inspecionar todo o recorte.
 
 ## Refaça a leitura como estudante
 
-- **Introdução e escopo.** O leitor entende o que é o conceito, para que serve e em qual situação entra? A abertura apresenta os objetos que aparecerão depois? Cada técnica tem o contexto necessário antes de ser citada?
-- **Hierarquia.** Cada item pertence à região certa? As divisões oficiais têm título e limites claros, mesmo sem cor? A área dos blocos permite entender as partes que exigem mais raciocínio?
-- **Ilustração.** Com o texto explicativo momentaneamente coberto, é possível identificar atores, objetos, ação e efeito? Cada item que exige um exemplo visual possui o seu? O que está na tabela ou na lista aparece ilustrado onde isso é necessário à compreensão?
-- **Fluxos e setas.** Siga cada seta da origem à ponta. Confira o objeto que circula, a direção, a sequência, as ramificações, a condição e o resultado. A seta comunica o vínculo da fonte? Distinga simultaneidade, alternativas e etapas. Confira transições de falha, retomada e encerramento quando pertinentes.
-- **Correspondência conceitual.** A cena justifica o texto e os números? Exiba o elemento efetivamente analisado, a condição em que uma escolha foi feita e o que a cor indica naquele exemplo. Confira se abreviações, colunas ou rótulos introduzem uma interpretação que a fonte não sustenta.
-- **Convenções.** A legenda aparece antes do uso quando necessária? Os símbolos realmente aparecem nos pontos previstos? O mesmo símbolo tem o mesmo significado? Compare com as artes aprovadas para identificar trocas involuntárias de ícones, cores, proporções ou rótulos.
-- **Leitura e montagem.** Confira escala de fontes, respiro, alinhamento, cortes, espaços vazios, proporção e artefatos de exportação. Compare a largura e a altura finais com o alvo do projeto. Examine em detalhe os blocos mais densos, as junções e possíveis perdas de nitidez em relação aos blocos aprovados. Procure conteúdo espremido que mereça um bloco maior.
+- **Propósito e hierarquia.** O leitor entende para que serve o assunto e onde cada item se encaixa? Grupos, subseções e itens subordinados são reconhecíveis pela estrutura e pelo texto? O espaço acompanha a densidade do conteúdo?
+- **Ilustrações e comparações.** A figura torna identificáveis os atores, objetos, ações, condições e resultados relevantes? Ela explica cada diferença importante de uma lista ou tabela? Verifique se a cena acrescenta compreensão ao texto e se exemplos, valores e condições são coerentes ao longo da prancha.
+- **Fluxos.** Siga cada seta até a ponta e confira o que passa, direção, condição, sequência, retorno e resultado. Diferencie etapas, condições, alternativas e ações paralelas conforme a fonte.
+- **Símbolos.** Confirme que os ícones reaparecem com o sentido definido e que a legenda, quando necessária, precede o uso. Compare com as artes aprovadas para identificar alterações involuntárias.
+- **Leitura e montagem.** Confira dimensões, proporção, escala do texto, alinhamento, espaços vazios, cortes e perda de nitidez. Examine as regiões densas e as transições entre blocos no arquivo entregue.
 
-## Reporte e prepare a correção
+## Relate os achados
 
-- No retorno de auditoria, liste os erros e os pontos de melhoria encontrados. Para cada item, diga onde está, o que a versão atual mostra e qual é a consequência para o entendimento. Se uma incerteza de fonte ou de acesso impedir validação, indique a cobertura faltante.
-- Quando o usuário pedir o plano de correção, transforme cada achado em uma mudança concreta e descreva como verificar o resultado. Para um problema reincidente, examine lado a lado as tentativas anteriores. Identifique o motivo da reincidência, escolha um enquadramento novo quando o anterior falhou e verifique também o que pode regredir no encaixe e nos elementos vizinhos.
-- Em auditoria limitada a blocos alterados a pedido do usuário, veja os blocos e suas costuras com a prancha. A quantidade de achados deve refletir os problemas reais encontrados.
+- Apresente os erros e pontos de melhoria localizados, com a consequência para o entendimento. Informe o que ficou sem verificação quando faltar acesso ou evidência. Use a quantidade de achados reais como medida do retorno.
+- Quando pedido, faça o plano de correção ligando cada achado à mudança e à sua verificação. Para problemas recorrentes, compare as tentativas, identifique por que a solução falhou e confira se a nova abordagem resolve também os efeitos nos blocos vizinhos.

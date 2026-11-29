@@ -1,27 +1,20 @@
 # Planejamento
 
-## O que o aluno precisa aprender
+## Defina escopo e profundidade
 
-1. Fixe o objetivo de estudo, o público, o recorte, as fontes e o nível de detalhe esperado. Em revisões, examine o material vigente e as decisões já aprovadas. Para estudo de prova, use o banco disponível e pertinente para identificar confusões recorrentes e ajustar a profundidade.
-2. Leia as seções e subseções da fonte dentro do recorte, inclusive rótulos genéricos como “Geral”. Para cada uma, identifique o que o aluno precisa conseguir explicar, reconhecer ou decidir. Use o sumário para se orientar e o conteúdo para decidir.
-3. Faça um mapa de cobertura. Marque cada item como **painel próprio**, **integrado a outro bloco** ou **fora do recorte**, com o motivo. Ao integrar, indique onde aparece a contribuição de cada item. Quando o usuário pedir cobertura integral, confira onde cada item do recorte fica representado. Use esse mapa para planejar e revisar o trabalho.
+1. Identifique o que o usuário quer aprender e o papel de cada material. A **fonte** sustenta o conteúdo. Uma **referência de profundidade** estabelece quais detalhes ficam identificáveis e como são explicados. Uma **referência visual** orienta a apresentação. Um mesmo material pode exercer mais de um papel.
+2. Quando houver referência de profundidade, examine um trecho representativo, de preferência com subdivisões. Observe a menor unidade que o aluno consegue localizar e explicar separadamente, como uma alínea dentro de uma subseção ou um número dentro da alínea. Observe também se a referência apresenta redação da fonte, rótulos didáticos e explicações visuais ligadas a esses itens. Adote esse nível no recorte pedido, inclusive se a tarefa for produzir uma imagem nova.
+3. Em material estruturado para estudo detalhado, percorra os requisitos e suas subdivisões, inclusive seções como “Geral” e condições em parágrafos sem numeração. Em uma visão geral solicitada, combine os detalhes conforme o objetivo e torne explícita a seleção que afeta o estudo. As questões disponíveis podem orientar a ênfase e os exemplos dentro do recorte. Se uma referência estiver indisponível ou se a profundidade continuar incerta e mudar substancialmente o trabalho, explicite a suposição ou esclareça a escolha com o usuário.
 
-## Organize a prancha
+## Faça o mapa de cobertura
 
-- Agrupe introduções e definições quando a leitura conjunta ajudar. Dê espaço próprio a conteúdos que precisam de uma explicação independente, como processos centrais com decisões, retornos ou atividades paralelas. Distribua a área conforme o raciocínio e os exemplos que o aluno precisa acompanhar.
-- Preserve os títulos e códigos oficiais quando relevantes. Mostre a hierarquia com faixas, limites e espaçamento. Quando criar grupos de estudo dentro de uma seção, use nomes curtos que indiquem o vínculo entre seus itens.
-- Escolha uma ordem de leitura que apresente primeiro o que sustenta as decisões seguintes. Estime a área de cada região, preserve a proporção da prancha e aplique o piso de [resolução e formato](producao.md#resolução-e-formato).
-- Quando duas organizações forem plausíveis e a escolha mudar de forma importante a cobertura, a profundidade ou a sequência de leitura, apresente as opções e pergunte ao usuário qual atende melhor ao estudo. Resolva escolhas rotineiras com base na fonte e no objetivo.
+- Use o menor nível de detalhe definido acima. Para cada item, registre o caminho na fonte, a regra ou ideia que deve ser aprendida e a cena, o ponto do diagrama ou a região em que vai aparecer. Inclua condições, exceções e vínculos com outros itens quando mudarem o sentido. Marque se terá bloco próprio, vai compor uma cena compartilhada ou está fora do recorte, com o motivo.
+- Em cena compartilhada, mantenha localizável a contribuição de cada item no nível escolhido. Em material enumerado, preserve a sequência e o vínculo de cada alínea ou número com o item superior. Decida quais trechos exigem redação literal e quais admitem síntese. Posicione a legenda e o exemplo de forma que o leitor reconheça o que vem da fonte.
+- Monte regiões para os capítulos ou categorias relevantes e subdivida conforme o raciocínio. Use a área da prancha para dar espaço aos itens densos. Antes de fechar o plano, confronte a organização com o mapa e, quando houver, com a granularidade da referência.
 
 ## Planeje as figuras
 
-- Abra a prancha com o propósito do assunto e uma situação reconhecível. Para cada ideia relevante, planeje uma cena com atores, entradas, ação, condição e resultado. Use um mesmo exemplo quando ele ajudar a ligar etapas ou comparar conceitos. Em uma biblioteca fictícia, a figura pode mostrar quem confere a etiqueta de um livro devolvido, qual informação usa e para onde o exemplar segue.
-- Quando uma figura da fonte explicar um mecanismo central, percorra suas etapas, decisões, setas, retornos e atividades paralelas. Preserve as relações que sustentam o raciocínio. Para cada seta didática, defina o que sai, de onde, para onde e sob qual condição. Confira na fonte a ordem e o sentido das ligações.
-- Posicione exemplos junto da regra que esclarecem. Quando uma tabela resumir diferenças que exigem explicação, mostre os mecanismos nas figuras. Explique siglas na primeira ocorrência, reutilize símbolos com o mesmo papel e use legenda se ela ajudar a interpretar a cena.
-- Registre as seções da fonte que sustentam as afirmações centrais. Identifique cenários ilustrativos e preserve a redação e a edição quando o usuário pedir texto literal.
-
-## Confira e entregue o plano
-
-Percorra a prancha planejada na ordem em que um aluno a leria. Confira se ele consegue explicar o papel de cada bloco, recontar os fluxos e distinguir condições ou conceitos parecidos. Volte ao mapa para verificar se os agrupamentos preservam a cobertura.
-
-Quando o usuário pedir o plano, apresente a sequência, a finalidade das regiões, as cenas, os vínculos e as decisões de profundidade. Em uma correção, ligue cada achado à mudança proposta e ao resultado que será conferido.
+- Apresente o propósito do assunto em uma situação reconhecível. Defina atores, objetos, ação, condição e resultado sempre que eles forem necessários para entender o mecanismo. Reuse o cenário se isso ajudar o aluno a comparar conceitos ou acompanhar uma mudança.
+- Em um manual fictício de uma brinquedoteca, `2.3 b) 1)` pode pedir a conferência das peças e `2.3 b) 2)` pode pedir o registro das faltas caso existam. Uma cena compartilhada mostra a contagem junto da primeira marcação e a ficha preenchida junto da segunda, na ramificação “Falta uma peça?”. Assim se localizam os dois itens e a condição do segundo.
+- Para cada seta, defina origem, destino, o que passa e sob qual condição. Ao adaptar uma figura da fonte, preserve as decisões, retornos e atividades paralelas que explicam o mecanismo. Use ramificações ou associações para itens relacionados sem ordem obrigatória. Em comparações, dê figuras às diferenças que o aluno precisa entender.
+- Ao entregar o plano, indique a profundidade, a ordem de leitura, as regiões, as cenas centrais e onde itens densos ganham mais espaço. Em correções, relacione cada mudança ao achado e à forma de conferir o resultado.
