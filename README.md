@@ -13,9 +13,9 @@ O ImageGen integrado ao Codex cria as ilustrações, os diagramas e os textos da
 
 ## Como a skill trabalha
 
-- **Planejamento.** Adota o estudo detalhado por padrão. Antes de gerar, mapeia a localização e a explicação de cada unidade de estudo no recorte.
+- **Planejamento.** Adota o estudo detalhado por padrão. Antes de gerar, mapeia o que cada unidade precisa ensinar e quais elementos da cena ou do diagrama permitem entender a explicação.
 - **Produção.** Dimensiona as regiões pelo conteúdo, gera os blocos ilustrados e faz a conferência da prancha montada contra a fonte. Entrega em JPG por padrão.
-- **Auditoria.** Verifica a cobertura de forma independente e inspeciona as explicações, os fluxos, a fidelidade à fonte e a legibilidade. Apresenta correções por prioridade e melhorias em separado.
+- **Auditoria.** Confere por unidade a fidelidade à fonte, a legibilidade e o que a imagem permite entender. Apresenta correções por prioridade e melhorias em separado.
 
 ## Exemplos de pedidos
 
