@@ -10,7 +10,7 @@
 ## Monte e confira
 
 - Use uma ferramenta raster, inclusive via código, para recortar margens, posicionar blocos prontos, alinhar regiões e ajustar escala proporcionalmente. Use uma tela maior para preservar os pixels dos blocos e deixar espaço entre regiões. Confira todos os elementos após eventual montagem via ImageGen.
-- Compare cada bloco com o mapa no nível planejado. Localize os itens e suas explicações, confira condições e trechos literais e leia as setas até o resultado. Depois, veja os encaixes, a ordem de leitura, as bordas e a hierarquia da prancha montada. Corrija o menor recorte que resolva o problema e confira seus vizinhos. Se o erro voltar, reveja a estrutura da cena ou do encaixe.
+- Confira a cobertura da prancha montada diretamente contra a fonte, no escopo do pedido. Para um tema sem fonte indicada, confira o inventário do conteúdo do recorte. Use o mapa para localizar cada item e sua explicação. Confira condições e trechos literais e leia as setas até o resultado. Depois, veja os encaixes, a ordem de leitura, as bordas e a hierarquia da prancha montada. Corrija o menor recorte que resolva o problema e confira seus vizinhos. Se o erro voltar, reveja a estrutura da cena ou do encaixe.
 - Como ponto de partida, use uma tela equilibrada, aproximadamente quadrada ou levemente horizontal. Respeite as características do conteúdo e as dimensões pedidas. Para uma nova prancha, use a resolução física da tela de destino como piso nas duas dimensões. Quando indisponível, adote e registre uma estimativa, como 3840 × 2160 para uma tela horizontal.
 - Confira nitidez separadamente do tamanho total. Preserve o detalhe gerado ao escalar e subdivida blocos densos quando a leitura depender disso.
 

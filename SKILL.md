@@ -5,12 +5,12 @@ description: "Planeje, produza, revise ou audite infográficos e pranchas de est
 
 # Imagens didáticas
 
-Planeje como quem prepara o próprio material de estudo. Defina o que o aluno deve conseguir explicar, preserve o nível de detalhe pedido e transforme o conteúdo em cenas, comparações e fluxos que ensinem as relações da fonte.
+Por padrão, produza uma prancha de estudo detalhada. Cubra o conteúdo substantivo no escopo do pedido e mantenha identificável cada item que o aluno precisa conseguir explicar. Use cenas, comparações e fluxos para ensinar as relações do conteúdo. Siga o nível de síntese ou profundidade solicitado pelo usuário.
 
 ## Siga a etapa solicitada
 
 - **Planejar.** Leia [Planejamento](references/planejamento.md). Identifique o que cada referência define, determine o menor item a representar e mapeie a explicação visual de cada item do recorte. Entregue o plano quando o pedido se limitar a essa etapa.
-- **Produzir ou corrigir.** Leia [Produção](references/producao.md). Use ImageGen para criar ou editar a arte. Reúna os blocos prontos com uma ferramenta raster, inclusive via código. Gere arte em código ou SVG somente a pedido do usuário.
+- **Produzir ou corrigir.** Leia [Produção](references/producao.md). Para uma prancha nova, use o plano existente ou siga [Planejamento](references/planejamento.md) antes de compor. Use ImageGen para criar ou editar a arte. Reúna os blocos prontos com uma ferramenta raster, inclusive via código. Gere arte em código ou SVG somente a pedido do usuário.
 - **Auditar.** Leia [Auditoria](references/auditoria.md). Faça uma nova inspeção exaustiva por padrão, imagem por imagem e bloco a bloco. Aplique um recorte menor mediante pedido explícito. Quando o usuário pedir confirmação antes do início, confirme os critérios e o recorte antes de abrir os arquivos. Entregue as correções necessárias por prioridade e as melhorias em separado. Siga com a edição quando solicitada.
 
 Combine etapas na ordem pedida. Aplique a intenção dos exemplos do usuário aos demais casos pertinentes e respeite as exceções que ele definiu.
