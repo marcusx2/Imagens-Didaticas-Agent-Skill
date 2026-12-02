@@ -2,22 +2,23 @@
 
 ## Gere os blocos
 
-1. Trabalhe a partir do [mapa de cobertura](planejamento.md#faça-o-mapa-de-cobertura) e das decisões aprovadas. Use **ImageGen** para criar ilustrações, textos, diagramas, faixas, símbolos e setas. Use código ou SVG para produzir essa arte somente quando solicitado.
-2. Divida o conteúdo por unidade didática, com cena e explicação próxima. Nos prompts, especifique os identificadores e a hierarquia dos itens daquele bloco, as inscrições que devem aparecer, as partes da cena que correspondem a cada requisito e o sentido das setas. Forneça a redação da fonte nos trechos que a exigem e identifique os rótulos e exemplos didáticos.
-3. Em pranchas densas, confira um bloco representativo cedo. Verifique se os itens do mapa cabem com texto legível e se suas relações aparecem na figura. Subdivida e amplie a área sempre que o conteúdo pedir espaço. Uma cena compartilhada precisa continuar mostrando a contribuição de cada item.
-4. Mantenha as convenções de uma região para outra. Quando uma legenda for necessária, reaplique os símbolos que ela define e combine cor com rótulo ou forma quando isso ajudar a distinguir estados. Em revisões, descreva as características aprovadas que o gerador deve conservar, como posição, direção do olhar e significado dos símbolos.
+1. Comece com o [mapa de cobertura conferido](planejamento.md#faça-o-mapa-de-cobertura). Dimensione cada bloco pelas entradas que ele precisa ensinar. Preserve a unidade da prancha na montagem e varie o espaço entre os assuntos conforme a densidade.
+2. Use **ImageGen** para criar ilustrações, textos, diagramas, faixas, símbolos e setas. Use código ou SVG para produzir essa arte somente quando solicitado. Para cada bloco, leve ao prompt as entradas que ele atende, seus identificadores e os elementos visuais que ensinam cada item. Especifique inscrições, condições e destinos das setas. Diferencie rótulos e exemplos didáticos dos trechos que exigem redação literal.
+3. Em pranchas densas, teste cedo um bloco que concentre os tipos de dificuldade do recorte, como subitens, condições ou comparações. Confira no bloco que saiu do ImageGen se os itens são localizáveis, legíveis e explicados. Se houver perda de conteúdo ou leitura, subdivida ou amplie a área antes de repetir o arranjo nos demais blocos.
+4. Mantenha as convenções entre regiões. Quando uma legenda for necessária, combine cor com rótulo ou forma para distinguir estados. Em revisões, indique as características aprovadas que o gerador deve manter.
 
 ## Monte e confira
 
-- Use uma ferramenta raster, inclusive via código, para recortar margens, posicionar blocos prontos, alinhar regiões e ajustar escala proporcionalmente. Use uma tela maior para preservar os pixels dos blocos e deixar espaço entre regiões. Confira todos os elementos após eventual montagem via ImageGen.
-- Confira a cobertura da prancha montada diretamente contra a fonte, no escopo do pedido. Para um tema sem fonte indicada, confira o inventário do conteúdo do recorte. Use o mapa para localizar cada item e sua explicação. Confira condições e trechos literais e leia as setas até o resultado. Depois, veja os encaixes, a ordem de leitura, as bordas e a hierarquia da prancha montada. Corrija o menor recorte que resolva o problema e confira seus vizinhos. Se o erro voltar, reveja a estrutura da cena ou do encaixe.
-- Como ponto de partida, use uma tela equilibrada, aproximadamente quadrada ou levemente horizontal. Respeite as características do conteúdo e as dimensões pedidas. Para uma nova prancha, use a resolução física da tela de destino como piso nas duas dimensões. Quando indisponível, adote e registre uma estimativa, como 3840 × 2160 para uma tela horizontal.
-- Confira nitidez separadamente do tamanho total. Preserve o detalhe gerado ao escalar e subdivida blocos densos quando a leitura depender disso.
+- Use uma ferramenta raster, inclusive via código, para recortar margens, alinhar e posicionar os blocos proporcionais. Use uma tela maior quando necessário para preservar os pixels dos blocos e o espaço entre regiões.
+- Prefira uma composição equilibrada que acomode a hierarquia e a ordem de leitura. Ajuste proporção, quantidade e tamanho dos blocos ao conteúdo. Use a resolução física da tela de destino como piso para uma nova prancha. Se ela for desconhecida, registre uma estimativa, como 3840 × 2160 para uma tela horizontal.
+- Faça a [conferência de cobertura e arte](auditoria.md#confira-fonte-cobertura-e-arte) sobre a prancha montada. Em uma prancha nova detalhada, faça a leitura independente prevista nessa referência como parte da produção, mesmo que o usuário tenha solicitado somente a imagem. Em uma correção localizada, confira as unidades afetadas e os encaixes.
+- Use os achados de cobertura para voltar ao bloco que precisa de mais explicação ou espaço. Depois, confira novamente os itens corrigidos e os vizinhos. Examine as setas até o destino, a nitidez no zoom de leitura, a ordem de leitura, as margens e os encaixes no arquivo que será entregue.
 
 ## Exporte e confirme a entrega
 
-- Gere o JPG final a partir do PNG mestre por padrão. Aplique ao mestre o fator de escala pedido, mantendo a proporção. Respeite o formato explícito ou o pedido de adiar a exportação.
-- Abra o arquivo entregue na resolução nativa, confira as dimensões e a codificação e inspecione regiões densas e encaixes para verificar nitidez, cortes e deformações. Disponibilize juntos os arquivos finais combinados e informe as decisões de composição e exportação que afetem o uso.
+- Gere o JPG final a partir do PNG mestre por padrão. Aplique o fator de escala pedido, preservando a proporção. Respeite o formato explícito e a solicitação de adiar a exportação, quando houver.
+- Abra o arquivo entregue na resolução nativa. Confira dimensões, codificação e nitidez e inspecione regiões densas, encaixes, cortes e deformações. Se houver redução de escala, confira se os itens continuam legíveis.
+- Declare a cobertura concluída quando todas as unidades abrangidas estiverem cobertas no nível de detalhe pedido e as exclusões forem compatíveis com o recorte. Quando uma limitação concreta impedir a conclusão, informe o trecho pendente e o motivo. Use o mapa como registro de trabalho e apresente-o quando o pedido o exigir.
 
 ## Compatibilidade com Firefox
 

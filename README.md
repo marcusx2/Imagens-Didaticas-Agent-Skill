@@ -13,15 +13,15 @@ O ImageGen integrado ao Codex cria as ilustrações, os diagramas e os textos da
 
 ## Como a skill trabalha
 
-- **Planejamento.** Adota o estudo detalhado por padrão. Define o que o aluno precisa conseguir explicar e respeita o recorte, a profundidade e as referências indicadas no pedido.
-- **Produção.** Gera blocos ilustrados e os reúne em uma prancha proporcional, com símbolos consistentes e legendas úteis. Usa como referência mínima o tamanho da tela em pixels e entrega em JPG por padrão.
-- **Auditoria.** Reavalia figuras, setas, textos, hierarquia, proporção, encaixes e fidelidade à fonte. Apresenta as correções necessárias em ordem de prioridade e as melhorias em separado.
+- **Planejamento.** Adota o estudo detalhado por padrão. Antes de gerar, mapeia a localização e a explicação de cada unidade de estudo no recorte.
+- **Produção.** Dimensiona as regiões pelo conteúdo, gera os blocos ilustrados e faz a conferência da prancha montada contra a fonte. Entrega em JPG por padrão.
+- **Auditoria.** Verifica a cobertura de forma independente e inspeciona as explicações, os fluxos, a fidelidade à fonte e a legibilidade. Apresenta correções por prioridade e melhorias em separado.
 
 ## Exemplos de pedidos
 
 - “Use $imagens-didaticas para planejar uma prancha a partir do manual fictício de uma biblioteca itinerante. Use o nível de detalhe da prancha de referência e mantenha cada item numerado ligado à cena que o explica.”
-- “Use $imagens-didaticas para gerar as imagens do plano aprovado em blocos separados. Entregue o conjunto quando estiver pronto.”
-- “Use $imagens-didaticas para fazer uma auditoria exaustiva desta prancha. Verifique se cada figura e seta ensina o que o texto descreve. Quero somente os achados.”
+- “Use $imagens-didaticas para gerar as imagens do plano fictício de cuidados de um jardim de nuvens. Monte os blocos em uma prancha de estudo.”
+- “Use $imagens-didaticas para auditar a prancha do regulamento fictício de uma feira de lanternas. Verifique se cada figura e seta ensina o que o texto descreve. Quero somente os achados.”
 
 ## Licença
 
