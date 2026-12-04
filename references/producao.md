@@ -1,32 +1,36 @@
 # Produção
 
-## Gere os blocos
+## Gere e confira os blocos
 
-1. Inicie a geração com o [mapa de cobertura conferido](planejamento.md#faça-o-mapa-de-cobertura) e as figuras planejadas. Dimensione cada bloco pelo que ele precisa ensinar. Para uma fonte extensa, gere e confira em lotes e mantenha o mapa de todo o escopo até a entrega.
-2. Use **ImageGen** para criar ilustrações, textos, diagramas, faixas, símbolos e setas. Use código ou SVG para produzir a arte somente quando solicitado. Comece o prompt pela relação que a imagem precisa ensinar. Especifique o que torna visível o contexto comum e a contribuição de cada unidade, como um responsável associado a várias ações ou um documento que passa de uma etapa à seguinte. Identifique os estados, as entradas, as saídas e as condições das ligações que o leitor precisa seguir. Transfira do mapa os textos literais, com seus identificadores e remissões, e posicione-os junto dos elementos correspondentes. Se uma seção ocupar vários blocos, use seu título original como cabeçalho comum. Antes de gerar, confira se o prompt carrega o contexto compartilhado, um elemento que ensine cada unidade e os textos a preservar.
-3. Em pranchas densas, gere cedo um piloto com um trecho do recorte que exercite a relação mais sujeita a se perder. O trecho pode ter contexto compartilhado entre vários itens, uma exceção, uma comparação ou uma passagem entre papéis. Compare cada unidade com a fonte, execute o [teste de ensino visual](auditoria.md#teste-o-ensino-visual) e confira a legibilidade no zoom de leitura. Se o contexto, a contribuição de um item ou a relação entre itens se perder, refaça ou subdivida o trecho com as mesmas unidades antes de reaproveitar o arranjo nos demais blocos.
-4. Mantenha as convenções entre regiões. Quando uma legenda for necessária, combine cor com rótulo ou forma para distinguir estados. Em revisões, indique as características aprovadas que o gerador deve manter.
+1. Parta de um [mapa de cobertura conferido](planejamento.md#use-um-mapa-de-cobertura). Vincule cada imagem de trabalho ao identificador do seu bloco. Em fontes extensas, organize a produção em lotes de imagens separadas e mantenha o mapa de todo o escopo e a continuidade do caso.
+2. Peça ao **ImageGen uma imagem completa por bloco**, com o título do tópico e a numeração da fonte, quando houver. Nos blocos de continuação, repita esse localizador e indique a ordem de leitura. Comece o prompt com o que o leitor deve conseguir explicar. Especifique, por unidade, quem ou o que aparece, em que estado, o que muda e quais ligações e condições precisam estar visíveis. Inclua os textos exatos junto dos objetos, setas, células ou marcas que eles identificam. Se uma cena compartilhar várias unidades do tópico, inclua o contexto comum e a evidência distinta de cada uma. Oriente o ImageGen a manter convenções de símbolos e cores entre blocos e a distinguir condições com rótulos ou formas.
+3. Em pranchas densas, monte primeiro um piloto de um trecho que contenha uma dificuldade real, como uma enumeração com condição compartilhada, uma exceção ou uma passagem de responsabilidade. Use os rótulos e a composição pretendidos e confira no zoom de leitura. Aplique o [teste de ensino visual](auditoria.md#teste-o-ensino-visual) a cada unidade do piloto, inclusive às alternativas. Se alguma resposta depender do texto corrido ou se os detalhes perderem legibilidade, corrija ou subdivida o trecho e teste novamente antes de repetir a abordagem.
+4. Confira o bloco gerado contra o roteiro. Se um rótulo, valor, objeto ou ligação divergir, peça uma correção localizada no ImageGen. Se a densidade estiver impedindo a geração fiel, subdivida o bloco preservando as unidades e gere as partes no ImageGen. Faça cada parte trazer o contexto necessário à leitura e mantenha na mesma composição as condições e ligações que precisam ser lidas juntas.
 
-## Monte e confira
+## Monte e revise
 
-- Use uma ferramenta raster, inclusive via código, para recortar margens, alinhar e posicionar os blocos proporcionais. Use uma tela maior quando necessário para preservar os pixels dos blocos e o espaço entre regiões.
-- Ajuste a quantidade e o tamanho dos blocos ao mapa, à ordem de leitura e à [proporção da prancha final](../SKILL.md#padrão-obrigatório-para-novos-materiais). Use a resolução física da tela de destino como piso para a nitidez. Redistribua os blocos e amplie a área útil quando necessário, preservando as relações, os textos e as proporções dos elementos. Se o volume de um bloco exceder a capacidade do ImageGen, subdivida-o na geração e reúna as partes na montagem raster.
-- Aplique a [conferência de cobertura e arte](auditoria.md#confira-fonte-cobertura-e-arte) à prancha montada como parte da produção de qualquer imagem nova. Em uma correção localizada, confira as unidades afetadas e os encaixes.
-- Use os achados de cobertura para voltar ao bloco que precisa de mais explicação ou espaço. Corrija divergências de redação literal com uma geração localizada ou componha o texto exato durante a montagem, junto do elemento que ele identifica. Depois, confira novamente os itens corrigidos e os vizinhos. Examine as setas até o destino, a nitidez no zoom de leitura, a ordem de leitura, as margens e os encaixes no arquivo que será entregue.
+- Reúna os blocos em uma única tela na ordem da fonte ou do percurso solicitado. Preserve a identidade visual de cada tópico e a hierarquia dos cabeçalhos. Conserve resolução, proporções, ordem de leitura e respiro. Use áreas proporcionais à complexidade e gere no ImageGen os cabeçalhos de grupo e as faixas necessários.
+- Abra a prancha montada. Registre no mapa o que foi observado. Corrija unidades parciais ou ausentes nos blocos correspondentes com o ImageGen, monte a nova versão e confira os encaixes com as regiões vizinhas.
 
-## Exporte e confirme a entrega
+## Exporte e entregue
 
-- Gere o JPG final a partir do PNG mestre por padrão. Aplique o fator de escala pedido, preservando a proporção. Respeite o formato explícito e a solicitação de adiar a exportação, quando houver.
-- Abra o arquivo entregue na resolução nativa. Confira dimensões, codificação e nitidez e inspecione regiões densas, encaixes, cortes e deformações. Se houver redução de escala, confira se os itens continuam legíveis.
-- Entregue a prancha como concluída somente se cumprir o [critério de conclusão](auditoria.md#decida-se-a-prancha-está-pronta). Use o mapa como registro de trabalho e apresente-o quando o usuário pedir.
+- Exporte um **arquivo de conferência na área de trabalho** a partir da montagem. Use JPG a partir do PNG mestre por padrão e siga o formato solicitado.
+- Para compatibilidade com Firefox, exporte **JPEG sequencial** (*baseline*, marcador SOF0), sRGB, 8 bits por canal, alta qualidade e sem modo progressivo. Para **PNG**, use imagem estática em sRGB, 8 bits por canal, sem entrelaçamento no IHDR. Preserve o alfa quando necessário. Teste a abertura no navegador quando solicitado.
+- Aplique o [critério de entrega](auditoria.md#decida-se-a-prancha-está-pronta) ao arquivo de conferência. Confira dimensões, codificação e legibilidade no zoom de leitura e registre sua soma SHA‑256 no mapa após a auditoria. Se alterar o arquivo, confira novamente as regiões afetadas e atualize a soma.
+- Para uma entrega final, execute o [exportador](../scripts/entregar_prancha.py) com o mapa, o arquivo auditado e o caminho final. O exportador verifica os vínculos e estados do mapa, confere a soma e grava uma cópia idêntica. Se apontar pendências, resolva-as no mapa ou na arte conforme a causa e repita a conferência. Use `--destino` na entrega final. Sem essa opção, o script roda a verificação sem gravar. Use `--substituir` quando o usuário tiver pedido substituir o arquivo existente.
 
-## Compatibilidade com Firefox
+  ```text
+  python <pasta-da-skill>/scripts/entregar_prancha.py mapa.json prancha-conferida.jpg --destino prancha-final.jpg
+  ```
 
-- **JPG.** Exporte como JPEG sequencial (*baseline*), com sRGB em 8 bits por canal e alta qualidade. Desative a opção progressiva e confirme o marcador **SOF0** quando houver inspeção de cabeçalho.
-- **PNG.** Exporte como PNG estático, em sRGB com 8 bits por canal. Desative o entrelaçamento, que corresponde ao valor **0** no campo *Interlace method* do cabeçalho **IHDR**. Preserve o alfa quando a imagem depender de transparência.
-- Confira o arquivo entregue. Teste a abertura no navegador quando solicitado.
+- Entregue o mapa quando solicitado. Preserve a versão entregue, o mestre, os blocos usados e o mapa. Mantenha o original fornecido separado de qualquer revisão, salvo pedido de substituição. Limpe temporários descartados dentro do projeto ativo, com os caminhos conferidos.
 
-## Mantenha os arquivos do projeto
+## Prepare o mapa para a entrega
 
-- Trabalhe em uma cópia ao revisar um original fornecido, salvo pedido de substituição. Preserve a última versão validada até conferir a nova. Conserve a entrega atual, o mestre, os blocos em uso e os registros e referências necessários à próxima revisão.
-- Depois da conferência, limpe tentativas descartadas, versões substituídas e temporários sem função. Verifique os caminhos resolvidos e limite a limpeza aos arquivos de trabalho gerados para o projeto ativo. Preserve originais, arquivos de outros projetos, caches compartilhados e versões que o usuário pediu para guardar.
+Use um JSON UTF-8. Na primeira passagem pelo corpo da fonte, preencha `topicos` e `unidades`. No roteiro, preencha `blocos` e relacione cada unidade ao seu bloco. Use a numeração ou o título da fonte para formar IDs de tópico que possam ser reencontrados. Distinga as fontes no ID quando seus localizadores coincidirem. Em revisão localizada, o inventário abrange o recorte da intervenção e a auditoria confere também seus encaixes.
+
+- `topicos`: `id`, `titulo` literal, `localizador` da fonte e `tipo` (`substantivo`, `agrupador` ou `excluido`). Use `pai` com o ID do tópico superior quando houver. Registre `justificativa` para exclusões. Preserve a ordem da fonte.
+- `blocos`: `id` e `topico` com o ID do tópico substantivo. Faixas de ligação e cabeçalhos de grupo entram na montagem como elementos auxiliares.
+- `unidades`: `id`, `topico`, `localizador`, `pergunta`, `resposta`, `bloco` e `evidencia_planejada`. Na auditoria, preencha `estado` com os termos definidos em [Auditoria](auditoria.md#confira-fidelidade-leitura-e-evidência). Para uma unidade coberta, registre `regiao` e `evidencia_observada` no arquivo exportado. Para uma exclusão autorizada, registre `justificativa` e dispense o bloco e a evidência planejada.
+- `topicos_reconferidos`: lista de IDs levantados na segunda passagem pelo corpo da fonte, com IDs novos para os tópicos encontrados nessa passagem. Registre a lista antes de confrontá-la com `topicos`. Inclua os agrupadores e as exclusões conferidas.
+- `arquivo_auditado_sha256`: soma de 64 caracteres hexadecimais do arquivo de conferência. A soma identifica a versão efetivamente auditada. Em PowerShell, obtenha o valor com `(Get-FileHash -Algorithm SHA256 -LiteralPath "prancha-conferida.jpg").Hash`.

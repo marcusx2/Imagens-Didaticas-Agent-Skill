@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Confere o mapa de cobertura e disponibiliza a imagem auditada."""
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+
+def campo(dados, nome):
+    valor = dados.get(nome)
+    return valor.strip() if isinstance(valor, str) else ""
+
+
+def exigir(dados, campos, referencia, erros):
+    faltantes = [nome for nome in campos if not campo(dados, nome)]
+    if faltantes:
+        erros.append(f"{referencia}: preencha {', '.join(faltantes)}.")
+
+
+def indexar(mapa, lista, erros):
+    registros = mapa.get(lista)
+    if not isinstance(registros, list) or not registros:
+        erros.append(f"Preencha a lista {lista}.")
+        return {}
+
+    indice = {}
+    for posicao, registro in enumerate(registros, 1):
+        identificador = campo(registro, "id") if isinstance(registro, dict) else ""
+        if not identificador:
+            erros.append(f"{lista}[{posicao}]: informe um ID.")
+        elif identificador in indice:
+            erros.append(f"{lista}: ID repetido {identificador}.")
+        else:
+            indice[identificador] = registro
+    return indice
+
+
+def conferir_topicos_reconferidos(mapa, topicos, erros):
+    lista = mapa.get("topicos_reconferidos")
+    if not isinstance(lista, list) or not lista or any(
+        not isinstance(item, str) or not item.strip() for item in lista
+    ):
+        erros.append("Registre os IDs da segunda leitura da fonte em topicos_reconferidos.")
+        return
+
+    reconferidos = {item.strip() for item in lista}
+    if len(reconferidos) != len(lista):
+        erros.append("A lista topicos_reconferidos contém IDs repetidos.")
+    for identificador in sorted(reconferidos - topicos.keys()):
+        erros.append(f"Tópico {identificador}: consta da segunda leitura e falta no inventário.")
+    for identificador in sorted(topicos.keys() - reconferidos):
+        erros.append(f"Tópico {identificador}: falta na segunda leitura da fonte.")
+
+
+def conferir_mapa(mapa):
+    if not isinstance(mapa, dict):
+        return ["O mapa precisa ser um objeto JSON."]
+
+    erros = []
+    topicos = indexar(mapa, "topicos", erros)
+    blocos = indexar(mapa, "blocos", erros)
+    unidades = indexar(mapa, "unidades", erros)
+    conferir_topicos_reconferidos(mapa, topicos, erros)
+    substantivos = set()
+
+    for identificador, topico in topicos.items():
+        referencia = f"Tópico {identificador}"
+        exigir(topico, ("titulo", "localizador"), referencia, erros)
+        tipo = campo(topico, "tipo")
+        if tipo == "substantivo":
+            substantivos.add(identificador)
+        elif tipo == "excluido":
+            exigir(topico, ("justificativa",), referencia, erros)
+        elif tipo != "agrupador":
+            erros.append(f"{referencia}: tipo de tópico inválido.")
+        pai = campo(topico, "pai")
+        if pai and (pai not in topicos or pai == identificador):
+            erros.append(f"{referencia}: tópico superior inválido ({pai}).")
+
+    if not substantivos:
+        erros.append("Registre pelo menos um tópico substantivo.")
+
+    topicos_com_bloco = set()
+    for identificador, bloco in blocos.items():
+        topico = campo(bloco, "topico")
+        if topico not in substantivos:
+            erros.append(f"Bloco {identificador}: vincule a um tópico substantivo.")
+        else:
+            topicos_com_bloco.add(topico)
+    for identificador in sorted(substantivos - topicos_com_bloco):
+        erros.append(f"Tópico {identificador}: falta um bloco próprio.")
+
+    blocos_cobertos = set()
+    for identificador, unidade in unidades.items():
+        localizador = campo(unidade, "localizador")
+        referencia = f"Unidade {identificador} ({localizador})" if localizador else f"Unidade {identificador}"
+        exigir(unidade, ("localizador", "pergunta", "resposta"), referencia, erros)
+        topico = campo(unidade, "topico")
+        if topico not in topicos:
+            erros.append(f"{referencia}: tópico sem entrada no inventário.")
+
+        estado = campo(unidade, "estado")
+        if estado == "excluído com justificativa":
+            exigir(unidade, ("justificativa",), referencia, erros)
+            continue
+        if estado != "coberto":
+            erros.append(f"{referencia}: pendência de cobertura ({estado or 'sem estado'}).")
+            continue
+
+        exigir(unidade, ("evidencia_planejada", "regiao", "evidencia_observada"), referencia, erros)
+        bloco = campo(unidade, "bloco")
+        if bloco not in blocos or campo(blocos[bloco], "topico") != topico:
+            erros.append(f"{referencia}: vincule a um bloco do próprio tópico.")
+        else:
+            blocos_cobertos.add(bloco)
+
+    for identificador in sorted(blocos.keys() - blocos_cobertos):
+        erros.append(f"Bloco {identificador}: falta uma unidade coberta vinculada.")
+
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", campo(mapa, "arquivo_auditado_sha256")):
+        erros.append("Registre a soma SHA-256 do arquivo auditado.")
+    return erros
+
+
+def gravar(conteudo, destino, substituir):
+    if substituir:
+        arquivo = NamedTemporaryFile(dir=destino.parent, delete=False)
+        temporario = Path(arquivo.name)
+        try:
+            with arquivo:
+                arquivo.write(conteudo)
+            temporario.replace(destino)
+        finally:
+            temporario.unlink(missing_ok=True)
+        return
+
+    arquivo = destino.open("xb")
+    try:
+        with arquivo:
+            arquivo.write(conteudo)
+    except OSError:
+        destino.unlink(missing_ok=True)
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mapa", type=Path, help="Mapa de cobertura em JSON")
+    parser.add_argument("imagem", type=Path, help="Imagem de conferência auditada")
+    parser.add_argument("--destino", type=Path, help="Caminho da entrega final")
+    parser.add_argument("--substituir", action="store_true", help="Substitui o destino autorizado")
+    args = parser.parse_args()
+    if args.substituir and args.destino is None:
+        parser.error("--substituir requer --destino.")
+
+    try:
+        mapa = json.loads(args.mapa.read_text(encoding="utf-8-sig"))
+        erros = conferir_mapa(mapa)
+        if erros:
+            print("\n".join(erros), file=sys.stderr)
+            return 1
+
+        conteudo = args.imagem.read_bytes()
+        esperado = campo(mapa, "arquivo_auditado_sha256").lower()
+        if not conteudo or hashlib.sha256(conteudo).hexdigest() != esperado:
+            raise ValueError("A imagem difere da versão auditada. Confira-a novamente.")
+
+        if args.destino is not None:
+            if not args.imagem.suffix or args.imagem.suffix.lower() != args.destino.suffix.lower():
+                raise ValueError("Use no destino a mesma extensão do arquivo auditado.")
+            if args.imagem.resolve() == args.destino.resolve():
+                raise ValueError("Use um destino distinto do arquivo de conferência.")
+            gravar(conteudo, args.destino, args.substituir)
+            print(f"Arquivo auditado entregue em {args.destino}")
+        else:
+            print("Mapa coerente e arquivo auditado confirmado.")
+    except (OSError, ValueError) as erro:
+        print(erro, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
