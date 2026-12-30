@@ -32,7 +32,7 @@ def unidade(chave, requisitos):
                 evidencia_observada="exemplo anotado", pre_requisitos=requisitos)
 
 
-class TesteEntrega(unittest.TestCase):
+class DadosDeAula:
     def setUp(self):
         self.imagem = b'<svg xmlns="http://www.w3.org/2000/svg"><text>teste</text></svg>'
         self.mapa = dict(
@@ -44,6 +44,22 @@ class TesteEntrega(unittest.TestCase):
                       unidade("passiva", ["objeto"])],
             arquivo_auditado_sha256=hashlib.sha256(self.imagem).hexdigest())
 
+    def estudo(self):
+        conceito = dict(id="c", nome="Passiva", fonte="Manual de teste", localizador="cap. 2",
+                        aplicacao="Identificar o sujeito que recebe a ação.",
+                        contraste="Em Lia leu a carta, o sujeito pratica a ação.",
+                        criterio="Sujeito paciente", exemplo_explicado="A carta foi lida. A carta recebe a ação.",
+                        teste_transferencia="No plural, as cartas foram lidas. A flexão acompanha o sujeito em B.",
+                        unidades=["passiva", "plural"])
+        estudo = dict(escopo="Vozes verbais", revisao_questoes="Registro de conferência",
+                      quantidade_questoes=1, base_teorica=["c"],
+                      calibracao="O exemplo no plural aprofunda a concordância da passiva.",
+                      conceitos=[conceito], conceitos_reconferidos=["c"])
+        self.mapa["estudo_por_questoes"] = estudo
+        return estudo
+
+
+class TesteEntrega(DadosDeAula, unittest.TestCase):
     def erro(self, trecho):
         self.assertIn(trecho, "\n".join(entrega.conferir_mapa(self.mapa)))
 
@@ -89,20 +105,6 @@ class TesteEntrega(unittest.TestCase):
     def test_nao_libera_unidade_parcial(self):
         self.mapa["unidades"][1]["estado"] = "parcial"
         self.erro("pendência de cobertura")
-
-    def estudo(self):
-        conceito = dict(id="c", nome="Passiva", fonte="Manual de teste", localizador="cap. 2",
-                        aplicacao="Identificar o sujeito que recebe a ação.",
-                        contraste="Em Lia leu a carta, o sujeito pratica a ação.",
-                        criterio="Sujeito paciente", exemplo_explicado="A carta foi lida. A carta recebe a ação.",
-                        teste_transferencia="No plural, as cartas foram lidas. A flexão acompanha o sujeito em B.",
-                        unidades=["passiva", "plural"])
-        estudo = dict(escopo="Vozes verbais", revisao_questoes="Registro de conferência",
-                      quantidade_questoes=1, base_teorica=["c"],
-                      calibracao="O exemplo no plural aprofunda a concordância da passiva.",
-                      conceitos=[conceito], conceitos_reconferidos=["c"])
-        self.mapa["estudo_por_questoes"] = estudo
-        return estudo
 
     def test_teoria_sem_questao_propria(self):
         self.estudo().update(quantidade_questoes=0, revisao_questoes="Sem amostra.",

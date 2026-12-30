@@ -1,5 +1,7 @@
 # Produção
 
+Em uma [série de aulas](serie.md#oriente-a-leitura), inclua no roteiro as orientações de abertura e as referências junto aos exemplos. Confira o texto visível dos códigos, nomes e blocos após montar cada imagem. Exporte e valide cada aula com seu próprio mapa. Mantenha as reservas pendentes até a conferência conjunta.
+
 ## Gere e confira os blocos
 
 Organize a leitura do exemplo conhecido até a regra e sua aplicação. Mostre a pista decisiva no próprio exemplo e, se houver confusão provável, contraste dois casos que difiram nessa pista. Apresente o significado e a função de símbolos e abreviações antes de depender deles. Uma legenda ao lado funciona quando o percurso começa por ela. Em colunas ou ramificações, posicione a explicação comum antes da divisão ou repita o mínimo em cada entrada independente. No piloto, teste uma passagem entre fundamento e aplicação.

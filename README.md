@@ -19,6 +19,14 @@ Você pode pedir uma aula sobre um assunto mesmo sem enviar questões. A skill c
 
 Por exemplo, se a única questão tratar de pronomes relativos, uma aula sobre pronomes ainda explica como reconhecer e usar cada tipo, com exemplos. A questão pode indicar que vale aprofundar a concordância dos relativos. Se quiser estudar só um tipo ou usar exclusivamente o material enviado, indique esse limite no pedido.
 
+#### Quando os assuntos fazem parte de uma série
+
+Se você estiver estudando vários tópicos em sequência, a skill organiza as aulas em conjunto automaticamente, mesmo que você peça uma imagem por vez. No início de cada imagem, você vê o que estudar antes e para quê. As sugestões de aprofundamento ficam separadas dos pré-requisitos.
+
+Por exemplo, em uma aula de interpretação, você pode aprender que “o bairro” representa os moradores de um lugar e como isso muda a leitura da frase. A imagem indica onde estudar metonímia em **Figuras de linguagem**. A skill reserva essa explicação para a aula de figuras, mesmo que os exercícios dessa aula não mencionem metonímia. Se o assunto não tiver um lugar melhor na série, ele é explicado na própria aula.
+
+Para estudar em qualquer ordem, peça “Quero imagens independentes, sem referências entre elas”. Uma aula avulsa já inclui o que você precisa para acompanhá-la.
+
 ### 2. Estudar uma norma ou um documento na íntegra
 
 > Use $imagens-didaticas para explicar a norma anexa na íntegra. Preserve a numeração das seções e mostre como aplicar os requisitos e suas exceções.

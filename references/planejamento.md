@@ -2,6 +2,8 @@
 
 A ordem é **conferir a estrutura da fonte → inventariar as unidades por tópico → roteirizar as relações → dimensionar os blocos**. Uma referência visual pode orientar a aparência. Uma referência de profundidade mostra até onde desdobrar as ações, condições e resultados. Em uma imagem de referência, examine em zoom um trecho representativo e outro denso para identificar como ela vincula o conteúdo a objetos, decisões ou consequências visíveis.
 
+Antes do inventário de uma aula temática, verifique se ela integra uma [série](serie.md). Consulte as reservas recebidas e registre as novas durante a análise. Em cada mapa individual, use `pre_requisitos` apenas para IDs locais, inclusive as retomadas que preparam a aplicação. Registre relações entre aulas no mapa compartilhado.
+
 ## Inventarie a fonte
 
 - Identifique o objetivo de estudo, o público, o papel dos materiais e o recorte. Registre a estrutura diretamente no corpo da fonte, incluindo a introdução, seções, subseções e anexos. Use o sumário para reconferir a lista quando houver. Percorra cada região listada, inclusive a matéria entre um título e o primeiro subtítulo. Uma fonte extensa pode ser lida em partes, com um único inventário para o escopo.

@@ -43,6 +43,10 @@ Uma unidade explicitada só em um parágrafo fica parcial, ainda que tenha uma i
 - Abra o arquivo efetivo. Localize cada tópico substantivo pelo título e pela numeração e confira os blocos de continuação e cabeçalhos de grupo. Em seguida, percorra as regiões no zoom de leitura. Confira rótulos, símbolos, setas, marcadores necessários, alinhamento, cortes e nitidez. Separe problemas de legibilidade dos de conteúdo e ensino visual.
 - Registre **região, evidência observada, estado e lacuna**, quando houver. Use **coberto** quando o elemento for localizável, legível, fiel e passar no teste de ensino visual. Use **parcial** quando faltar uma distinção, condição, vínculo, texto literal ou evidência visual. Use **ausente** para unidade sem representação, **não verificado** quando a verificação não puder ocorrer e **excluído com justificativa** apenas quando o escopo ou as regras autorizarem. Para conteúdo de consulta adequadamente textual, confira a informação e a leitura e registre por que texto é suficiente.
 
+## Verifique as relações entre aulas
+
+Em séries temáticas, [confira a série](serie.md#confira-a-série) antes de declarar o conjunto completo. Compare as reservas com as necessidades descobertas, inclusive as sem questão local. Reavalie o percurso após correções. Uma aula aprovada individualmente ainda pode ter relações pendentes.
+
 ## Decida se a prancha está pronta
 
 Aprovação requer cada tópico substantivo localizado em seu bloco e evidência observada com estado **coberto** para cada unidade do escopo. Confirme também proporção, dimensões e codificação conforme as especificações aplicáveis. Em auditorias avulsas, avalie o formato do arquivo inspecionado e os requisitos do pedido. Em uma entrega final, o [exportador](producao.md#exporte-e-entregue) verifica os vínculos, estados e a versão auditada. A verificação do que a imagem ensina é feita na comparação visual com a fonte.
