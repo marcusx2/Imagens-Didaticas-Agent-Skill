@@ -20,6 +20,14 @@ A ordem é **conferir a estrutura da fonte → inventariar as unidades por tópi
 
 **Exemplo de leitura.** Para ensinar “vendem-se livros”, comece com “A loja vende livros”. Identifique quem vende e o que é vendido. Mostre que “livros” completa o verbo sem preposição obrigatória e nomeie essa função como objeto direto. Compare com “A loja precisa de livros”, em que “de” é exigido. Só depois transforme a primeira frase em “Livros são vendidos” e “Vendem-se livros”. Destaque por que o plural acompanha o sujeito da passiva e por que se escreve “Precisa-se de livros”. O aluno precisa enxergar o critério que muda a flexão.
 
+## Escolha os títulos dos blocos
+
+Parta do que o aluno deverá reconhecer, distinguir ou fazer. Escreva um título curto que nomeie o assunto e delimite esse aprendizado. Se vários blocos tratam do mesmo conceito, indique em cada um a parte que ele desenvolve. Um cabeçalho de grupo pode ser mais amplo.
+
+Uma pergunta funciona como título quando já identifica o conteúdo, como “Como distinguir causa e consequência?”. Perguntas que dependem de personagens, números ou objetos do exemplo pertencem à explicação dentro do bloco. Em uma aula sobre cálculo de juros simples, “Quanto Ana pagou?” pode guiar a leitura de uma compra fictícia. “Como calcular o total de uma compra com juros simples?” identifica o procedimento mesmo quando o exemplo muda.
+
+Preserve títulos e numeração da fonte. Se o título original for genérico ou se o bloco desenvolver apenas parte do tópico, acrescente um subtítulo autoral que identifique o recorte. Registre separadamente no roteiro a redação original e o complemento didático.
+
 ## Use um mapa de cobertura
 
 Mantenha um mapa em arquivo de trabalho com três listas relacionadas. Registre primeiro os **tópicos** da fonte, depois as **unidades** de ensino e, no roteiro, os **blocos** que as vão representar. Use um identificador estável para cada entrada. Na produção ou revisão que resulte em uma imagem final, use o [formato de trabalho do exportador](producao.md#prepare-o-mapa-para-a-entrega). No plano ou na auditoria avulsa, use o formato de relatório adequado ao pedido.

@@ -9,6 +9,8 @@ A unidade de trabalho é aquilo que o leitor precisa aprender, como uma distinç
 
 ## Escopo e formato
 
+**Identifique o que cada bloco ensina.** Quem lê apenas o título deve reconhecer o conceito, a distinção ou o procedimento que vai aprender. Preserve títulos oficiais e acrescente um subtítulo didático quando necessário. [Planeje os títulos](references/planejamento.md#escolha-os-títulos-dos-blocos) e [confira-os na imagem](references/auditoria.md#leia-os-títulos-isoladamente).
+
 **Ensine antes de exigir.** Parta do que o público já sabe. Antes da primeira aplicação de um conceito, ensine a reconhecê-lo e mostre como ele orienta a decisão. Aplique isso também a siglas, símbolos, procedimentos e termos usados nas próprias explicações. Planeje os [pré-requisitos](references/planejamento.md#ordene-os-pré-requisitos) e confira a [primeira leitura](references/auditoria.md#simule-a-primeira-leitura) na arte final. Uma referência posterior ou o simples nome de uma categoria não bastam.
 
 - Por padrão, produza uma **prancha de estudo detalhada**. Se houver uma fonte e o usuário não indicar um recorte, cubra seu conteúdo substantivo, inclusive alíneas, condições, exceções, figuras, tabelas e anexos informativos e normativos. Um recorte limita os assuntos. Um pedido de síntese muda a profundidade. Quando houver uma referência de profundidade, use-a para calibrar as explicações dentro do escopo.

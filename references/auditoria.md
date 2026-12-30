@@ -2,6 +2,12 @@
 
 Use o [mapa de cobertura](planejamento.md#use-um-mapa-de-cobertura) para registrar a evidência no arquivo efetivo. Na produção nova e na auditoria geral, refaça o percurso pela fonte a partir da introdução, das seções, dos subtópicos e dos anexos do recorte. Registre os tópicos reencontrados e compare essa estrutura e seus ensinamentos com o inventário e os blocos. Inclua no mapa os tópicos ou unidades que ficaram de fora, com seu estado e localizador, antes de aprovar a arte. Em uma auditoria avulsa, a evidência observada pode constar diretamente no relatório. Em correção localizada, faça essa conferência no recorte da intervenção e revise os encaixes que a mudança pode afetar.
 
+## Leia os títulos isoladamente
+
+No arquivo exportado, cubra mentalmente as ilustrações, os exemplos e o corpo de cada bloco. Leia apenas o título e, quando houver, seu subtítulo. Diga o que espera aprender e compare essa previsão com o conteúdo efetivo e o roteiro. Confira se os títulos permitem distinguir blocos vizinhos e localizar cada parte de uma sequência.
+
+Se for preciso conhecer o exemplo para identificar o assunto, se o título prometer outro conteúdo ou se omitir uma distinção central, registre o bloco como pendente. Corrija o título autoral ou complemente o título da fonte, preservando o original. Confira novamente a identificação, a legibilidade e as remissões na arte final antes de aprovar. A presença de texto no cabeçalho, por si só, não comprova essa verificação.
+
 ## Simule a primeira leitura
 
 Percorra a imagem exportada a partir de cada entrada natural, sem consultar o roteiro nem antecipar o que aparece adiante. Considere apenas a base assumida e as explicações já encontradas. Um título pode nomear o assunto antes da definição. O limite é o primeiro ponto em que o leitor precisa dominar o conceito para interpretar uma afirmação, exemplo, seta, tabela ou decisão.
