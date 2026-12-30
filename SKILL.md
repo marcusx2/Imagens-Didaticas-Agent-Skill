@@ -9,6 +9,8 @@ A unidade de trabalho é aquilo que o leitor precisa aprender, como uma distinç
 
 ## Escopo e formato
 
+**Ensine o assunto além da amostra.** Quando o pedido for aprender um tema a partir de questões, provas ou exemplos, use o programa e referências teóricas verificadas para definir a abrangência. Use os exercícios para calibrar profundidade, aplicações e armadilhas. Inclua cada categoria pertinente, mesmo sem ocorrência, com critério de reconhecimento e exemplo próprio explicado. Faça o [inventário conceitual](references/planejamento.md#delimite-o-assunto-além-da-amostra) e [teste a transferência](references/auditoria.md#confira-a-abrangência-além-das-questões). Respeite pedidos limitados à resolução, a um trecho ou a fontes específicas.
+
 **Identifique o que cada bloco ensina.** Quem lê apenas o título deve reconhecer o conceito, a distinção ou o procedimento que vai aprender. Preserve títulos oficiais e acrescente um subtítulo didático quando necessário. [Planeje os títulos](references/planejamento.md#escolha-os-títulos-dos-blocos) e [confira-os na imagem](references/auditoria.md#leia-os-títulos-isoladamente).
 
 **Ensine antes de exigir.** Parta do que o público já sabe. Antes da primeira aplicação de um conceito, ensine a reconhecê-lo e mostre como ele orienta a decisão. Aplique isso também a siglas, símbolos, procedimentos e termos usados nas próprias explicações. Planeje os [pré-requisitos](references/planejamento.md#ordene-os-pré-requisitos) e confira a [primeira leitura](references/auditoria.md#simule-a-primeira-leitura) na arte final. Uma referência posterior ou o simples nome de uma categoria não bastam.

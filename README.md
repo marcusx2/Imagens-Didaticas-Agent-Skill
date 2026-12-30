@@ -11,6 +11,8 @@ Skill para planejar, produzir, revisar e auditar pranchas de estudo no Codex a p
 
 ## Como a skill trabalha
 
+Você pode enviar o assunto do edital e questões de provas anteriores. A skill usa as questões para avaliar a profundidade necessária e consulta referências do assunto para incluir categorias, diferenças e exceções que a amostra deixou de fora. Por exemplo, uma aula sobre pronomes inclui exemplos dos diferentes tipos mesmo que as questões enviadas tratem apenas de relativos. Se quiser estudar só um tipo ou usar exclusivamente o material enviado, indique esse limite no pedido.
+
 Os títulos indicam o que você vai aprender em cada bloco. Quando um título da fonte é genérico, a prancha conserva o original e acrescenta um subtítulo que explica o assunto.
 
 Informe o que o aluno já conhece, se souber. A skill identifica os conhecimentos necessários e apresenta cada conceito antes de pedir que o leitor o aplique. Por exemplo, uma prancha sobre porcentagem pode mostrar primeiro o que representa o total de 100% e depois comparar dois descontos calculados sobre bases diferentes.

@@ -90,6 +90,55 @@ class TesteEntrega(unittest.TestCase):
         self.mapa["unidades"][1]["estado"] = "parcial"
         self.erro("pendência de cobertura")
 
+    def estudo(self):
+        conceito = dict(id="c", nome="Passiva", fonte="Manual de teste", localizador="cap. 2",
+                        criterio="Sujeito paciente", exemplo_explicado="A carta foi lida. A carta recebe a ação.",
+                        teste_transferencia="No plural, as cartas foram lidas. A flexão acompanha o sujeito em B.",
+                        unidades=["passiva", "plural"])
+        estudo = dict(escopo="Vozes verbais", revisao_questoes="Registro de conferência",
+                      conceitos=[conceito], conceitos_reconferidos=["c"])
+        self.mapa["estudo_por_questoes"] = estudo
+        return estudo
+
+    def test_teoria_sem_questao_propria(self):
+        self.estudo()
+        self.assertEqual(entrega.conferir_mapa(self.mapa), [])
+
+    def test_categoria_descoberta_na_auditoria(self):
+        self.estudo()["conceitos_reconferidos"].append("reflexiva")
+        self.erro("reflexiva: falta no inventário teórico")
+
+    def test_reconferencia_teorica_independente(self):
+        estudo = self.estudo()
+        for lista in ([], None, ["c", " c"], [None], "c", [{}], ["outra"]):
+            with self.subTest(lista=lista):
+                estudo["conceitos_reconferidos"] = lista
+                self.assertTrue(entrega.conferir_mapa(self.mapa))
+
+    def test_categoria_so_nomeada_nao_basta(self):
+        for campo in ("fonte", "localizador", "criterio", "exemplo_explicado", "teste_transferencia"):
+            with self.subTest(campo=campo):
+                self.estudo()["conceitos"][0][campo] = " "
+                self.erro(campo)
+
+    def test_exige_unidade_real_coberta(self):
+        for ids in ([], ["outra"], ["passiva", "passiva"], [{}], "passiva"):
+            with self.subTest(ids=ids):
+                self.estudo()["conceitos"][0]["unidades"] = ids
+                self.erro("Conceito c")
+        self.estudo()
+        self.mapa["unidades"][0].update(estado="excluído com justificativa", justificativa="fora")
+        self.mapa["ordem_leitura"].remove("plural")
+        self.erro("unidade sem cobertura (plural)")
+
+    def test_escopo_e_amostra(self):
+        for valor in (None, [], {}, False):
+            self.mapa["estudo_por_questoes"] = valor
+            self.assertTrue(entrega.conferir_mapa(self.mapa))
+        for chave in ("escopo", "revisao_questoes", "conceitos"):
+            del self.estudo()[chave]
+            self.erro(chave)
+
     def test_exporta_somente_apos_conferencia(self):
         with arquivos_de_teste() as (mapa, origem, destino):
             origem.write_bytes(self.imagem)
@@ -98,6 +147,10 @@ class TesteEntrega(unittest.TestCase):
                 args = ["entregar_prancha.py", str(mapa), str(origem), "--destino", str(destino)]
                 with patch.object(sys, "argv", args), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
                     return entrega.main()
+            self.estudo()["conceitos_reconferidos"].append("omitido")
+            self.assertEqual(executar(), 1)
+            self.assertFalse(destino.exists())
+            self.estudo()
             self.mapa["ordem_leitura"].reverse()
             self.assertEqual(executar(), 1)
             self.assertFalse(destino.exists())

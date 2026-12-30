@@ -94,6 +94,48 @@ def conferir_aprendizagem(mapa, unidades, erros):
             vistos.add(anterior)
 
 
+def conferir_abrangencia(mapa, unidades, erros):
+    """Confere o inventário declarado. Não infere categorias de enunciados."""
+    if "estudo_por_questoes" not in mapa:
+        return
+    estudo = mapa["estudo_por_questoes"]
+    if not isinstance(estudo, dict):
+        erros.append("estudo_por_questoes deve ser um objeto.")
+        return
+    exigir(estudo, ("escopo", "revisao_questoes"), "Estudo por questões", erros)
+    conceitos = indexar(estudo, "conceitos", erros)
+    lista = estudo.get("conceitos_reconferidos")
+    if not isinstance(lista, list) or not lista or any(
+        not isinstance(item, str) or not item.strip() for item in lista
+    ):
+        erros.append("Informe conceitos_reconferidos após a segunda leitura teórica.")
+    else:
+        revistos = {item.strip() for item in lista}
+        if len(revistos) != len(lista):
+            erros.append("Há IDs repetidos em conceitos_reconferidos.")
+        for chave in sorted(revistos - conceitos.keys()):
+            erros.append(f"Conceito {chave}: falta no inventário teórico.")
+        for chave in sorted(conceitos.keys() - revistos):
+            erros.append(f"Conceito {chave}: falta na segunda leitura teórica.")
+
+    for chave, conceito in conceitos.items():
+        ref = f"Conceito {chave}"
+        exigir(conceito, ("nome", "fonte", "localizador", "criterio",
+                          "exemplo_explicado", "teste_transferencia"), ref, erros)
+        ids = conceito.get("unidades")
+        if not isinstance(ids, list) or not ids:
+            erros.append(f"{ref}: indique as unidades que ensinam o conceito.")
+            continue
+        vistos = set()
+        for item in ids:
+            uid = item.strip() if isinstance(item, str) else ""
+            if uid in vistos:
+                erros.append(f"{ref}: unidade repetida ({uid}).")
+            elif uid not in unidades or campo(unidades[uid], "estado") != "coberto":
+                erros.append(f"{ref}: unidade sem cobertura ({uid}).")
+            vistos.add(uid)
+
+
 def conferir_mapa(mapa):
     if not isinstance(mapa, dict):
         return ["O mapa precisa ser um objeto JSON."]
@@ -104,6 +146,7 @@ def conferir_mapa(mapa):
     unidades = indexar(mapa, "unidades", erros)
     conferir_topicos_reconferidos(mapa, topicos, erros)
     conferir_aprendizagem(mapa, unidades, erros)
+    conferir_abrangencia(mapa, unidades, erros)
     substantivos = set()
 
     for identificador, topico in topicos.items():

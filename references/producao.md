@@ -29,6 +29,14 @@ Organize a leitura do exemplo conhecido até a regra e sua aplicação. Mostre a
 
 ## Prepare o mapa para a entrega
 
+Para uma aula cujo escopo é um assunto estudado a partir de questões, inclua no mapa o objeto `estudo_por_questoes`. Ao reutilizar um mapa desse tipo criado antes desta instrução, complete-o. O exportador confere o objeto quando presente. Não consegue deduzir o tipo de pedido nem descobrir por conta própria categorias ausentes de ambas as leituras. Mapas de outros tipos de material continuam válidos sem esse objeto.
+
+- `escopo` registra o assunto, os limites do pedido e a referência ao programa quando disponível. Em `revisao_questoes`, descreva o resultado da conferência das questões ou indique o registro detalhado da revisão.
+- `conceitos` lista uma entrada por categoria pertinente, inclusive sem questão associada. Informe `id`, `nome`, `fonte`, `localizador`, `criterio`, `exemplo_explicado`, `teste_transferencia` e `unidades`. O último campo é uma lista de IDs de unidades cobertas na imagem. Os demais são textos. Registre em `teste_transferencia` o que foi variado, a resposta justificada e a região que permite chegar a ela. Não registre um exercício fictício como cobrança real.
+- `conceitos_reconferidos` lista os IDs recuperados na segunda leitura teórica independente. Atribua IDs novos aos conceitos descobertos nessa leitura e corrija o inventário e a imagem antes de aprovar.
+
+Na composição, dimensione cada categoria pelo que o aluno deve conseguir distinguir. Pode haver vários exemplos na mesma tabela, desde que cada categoria tenha sua própria explicação legível.
+
 Use um JSON UTF-8. Na primeira passagem pelo corpo da fonte, preencha `topicos` e `unidades`. No roteiro, preencha `blocos` e relacione cada unidade ao seu bloco. Use a numeração ou o título da fonte para formar IDs de tópico que possam ser reencontrados. Distinga as fontes no ID quando seus localizadores coincidirem. Em revisão localizada, o inventário abrange o recorte da intervenção e a auditoria confere também seus encaixes.
 
 - `publico` e `base_assumida` são textos curtos sobre o leitor e os conhecimentos que ele traz. Registre a hipótese adotada quando o nível for desconhecido.

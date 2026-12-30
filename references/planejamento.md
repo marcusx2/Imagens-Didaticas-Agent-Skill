@@ -11,6 +11,19 @@ A ordem é **conferir a estrutura da fonte → inventariar as unidades por tópi
 - Nas figuras e tabelas, inventarie os nós, ligações, ramificações, critérios, intervalos ou comparações que acrescentem uma leitura própria. Ao redesenhar, preserve essa leitura. Identifique como adaptação a representação que combine a figura com relações explicadas no texto.
 - Consolide unidades equivalentes dentro de um tópico. Quando dois tópicos retomarem a mesma unidade, mantenha a remissão que permita encontrá-la e cubra a contribuição própria de cada um. Registre material inacessível ou ilegível como **não verificado**. Referências de consulta, como siglas ou identificadores bibliográficos necessários à leitura, podem ficar em texto com justificativa.
 
+## Delimite o assunto além da amostra
+
+Quando a finalidade for aprender um tema a partir de exercícios, trate o programa, a teoria e as questões como três verificações distintas. Registre-as no mesmo mapa desde o início. A quantidade de questões de um tipo não decide se outro tipo faz parte do assunto.
+
+1. **Programa.** Transcreva o título que delimita o tema, seu contexto e as restrições de nível, edição e período. Sem edital, use o assunto solicitado. Se o pedido for resolver apenas determinados exercícios, preserve esse recorte. Na reprodução fiel de um manual, não atribua ao manual conteúdo que ele não contém.
+2. **Teoria.** Antes de se guiar pelas respostas, consulte referências confiáveis e adequadas ao nível. Reconstrua a classificação pertinente, incluindo categorias do mesmo nível, variantes, condições de uso, contrastes, exceções e casos limítrofes. Para procedimentos, faça o equivalente com etapas, alternativas de decisão e falhas previsíveis. Identifique a obra, edição e seção. Se as fontes divergirem, explicite a convenção adotada e as diferenças relevantes. Se o usuário limitar as fontes e faltar fundamento, declare a lacuna.
+3. **Questões.** Examine comandos, enunciados, alternativas corretas e incorretas, textos de apoio, figuras e justificativas disponíveis. Registre o raciocínio exigido, a distinção que elimina cada distrator e os pré-requisitos. Acrescente ao inventário o que passou despercebido. Use a dificuldade observada para aprofundar os exemplos e as exceções. Não descarte um conceito por não ter aparecido.
+4. **Ensino.** Para cada categoria pertinente, ensine o significado, o sinal de reconhecimento, como aplicar o critério e por que um caso vizinho difere. Crie pelo menos um exemplo próprio explicado por categoria. Identifique no exemplo o trecho ou elemento que desempenha o papel ensinado. Em uma série, registre também o destino de cada necessidade surgida em outra prancha. Reabra o destino se necessário. Uma ocorrência indireta ou a ausência de questão local não cancela essa obrigação.
+
+**Exemplo de abrangência.** Se o programa pedir pronomes e a prova trouxer só um relativo, confira também pessoais retos e oblíquos, formas de tratamento, possessivos, demonstrativos, indefinidos e interrogativos. Mostre o uso de cada grupo. Compare “O mapa que consultei sumiu” com “Que mapa sumiu?”. Na primeira frase, “que” retoma “o mapa” e completa “consultei”. Na segunda, “que” acompanha “mapa” e pergunta qual deles sumiu. Se o pedido delimitar apenas os relativos, ensine os outros grupos na medida necessária para distinguir os casos.
+
+**Exemplo em outra disciplina.** Se o assunto for medidas de tendência central e só houver questões de média, planeje também mediana e moda, situações em que as medidas divergem e o efeito de um valor extremo. Um item de média não exige, por si só, incluir toda a estatística.
+
 ## Ordene os pré-requisitos
 
 1. Registre o público e o que ele já domina. Se o nível não for informado, parta da leitura comum e explique o vocabulário especializado indispensável. Respeite conhecimentos prévios indicados pelo usuário. Em pranchas autônomas, retome o essencial mesmo que outra imagem da série já tenha ensinado o tema.

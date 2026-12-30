@@ -2,6 +2,16 @@
 
 Use o [mapa de cobertura](planejamento.md#use-um-mapa-de-cobertura) para registrar a evidência no arquivo efetivo. Na produção nova e na auditoria geral, refaça o percurso pela fonte a partir da introdução, das seções, dos subtópicos e dos anexos do recorte. Registre os tópicos reencontrados e compare essa estrutura e seus ensinamentos com o inventário e os blocos. Inclua no mapa os tópicos ou unidades que ficaram de fora, com seu estado e localizador, antes de aprovar a arte. Em uma auditoria avulsa, a evidência observada pode constar diretamente no relatório. Em correção localizada, faça essa conferência no recorte da intervenção e revise os encaixes que a mudança pode afetar.
 
+## Confira a abrangência além das questões
+
+Em material de estudo orientado por questões, refaça três verificações separadas antes de aprovar.
+
+- **Programa.** Reconstrua o recorte a partir do pedido e do edital. Verifique cada assunto e o destino dos pré-requisitos de outras pranchas.
+- **Teoria.** Sem olhar a distribuição dos exercícios, derive novamente das referências a lista das categorias e variantes pertinentes. Confronte-a com o mapa nos dois sentidos. Na imagem, localize para cada categoria a definição, o critério, o exemplo explicado e a diferença para o caso mais confundível. Uma lista de nomes ou um exemplo único para toda uma classe não comprova o ensino de seus tipos.
+- **Aplicação.** Resolva os casos da amostra com a prancha antes de ver a resposta. Em seguida, varie uma condição ou troque a categoria por outra pertinente que não apareceu. Mostre qual evidência da arte permite resolver esse caso novo e por que a resposta muda ou permanece. Registre a verificação internamente, sem transformar a aula em lista de exercícios.
+
+Se faltar uma categoria, explicação, exceção decisiva ou base para resolver a variação, mantenha a cobertura pendente mesmo que todas as questões conhecidas tenham sido resolvidas. Corrija, renderize e confira de novo. Separe lacunas da aula de ambiguidades da questão. O verificador estrutural não substitui a leitura das fontes nem o teste na imagem.
+
 ## Leia os títulos isoladamente
 
 No arquivo exportado, cubra mentalmente as ilustrações, os exemplos e o corpo de cada bloco. Leia apenas o título e, quando houver, seu subtítulo. Diga o que espera aprender e compare essa previsão com o conteúdo efetivo e o roteiro. Confira se os títulos permitem distinguir blocos vizinhos e localizar cada parte de uma sequência.
