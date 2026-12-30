@@ -2,6 +2,14 @@
 
 Use o [mapa de cobertura](planejamento.md#use-um-mapa-de-cobertura) para registrar a evidência no arquivo efetivo. Na produção nova e na auditoria geral, refaça o percurso pela fonte a partir da introdução, das seções, dos subtópicos e dos anexos do recorte. Registre os tópicos reencontrados e compare essa estrutura e seus ensinamentos com o inventário e os blocos. Inclua no mapa os tópicos ou unidades que ficaram de fora, com seu estado e localizador, antes de aprovar a arte. Em uma auditoria avulsa, a evidência observada pode constar diretamente no relatório. Em correção localizada, faça essa conferência no recorte da intervenção e revise os encaixes que a mudança pode afetar.
 
+## Simule a primeira leitura
+
+Percorra a imagem exportada a partir de cada entrada natural, sem consultar o roteiro nem antecipar o que aparece adiante. Considere apenas a base assumida e as explicações já encontradas. Um título pode nomear o assunto antes da definição. O limite é o primeiro ponto em que o leitor precisa dominar o conceito para interpretar uma afirmação, exemplo, seta, tabela ou decisão.
+
+Para cada termo ou operação indispensável, aponte onde o aluno aprendeu o significado, como reconhecer o caso e como aplicar o critério. Teste também a linguagem das definições. Expansão de sigla sem critério, justificativa circular, glossário posterior e exemplo sem pista identificável deixam a aplicação **parcial**. Se uma explicação indispensável estiver ausente, inclua a unidade omitida no mapa e marque-a como **ausente**.
+
+Compare o percurso observado com `ordem_leitura` e `pre_requisitos`. Registre a primeira aplicação problemática e a região que deveria prepará-la. Corrija a arte e reavalie os usos dependentes, inclusive em outros blocos. Só aprove após conferir que o leitor consegue avançar sem procurar uma explicação futura. A validação do mapa por si só não demonstra essa condição.
+
 ## Teste o ensino visual
 
 Para cada unidade substantiva, leia a imagem como aluno. Durante o teste, deixe de lado a fonte, o prompt e os parágrafos corridos. Mantenha rótulos, legendas, valores e anotações ligados aos objetos da cena. Responda à pergunta do mapa apontando para o que está **visível no arquivo**.

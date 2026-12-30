@@ -56,6 +56,44 @@ def conferir_topicos_reconferidos(mapa, topicos, erros):
         erros.append(f"Tópico {identificador}: falta na segunda leitura da fonte.")
 
 
+def conferir_aprendizagem(mapa, unidades, erros):
+    """Valida a sequência declarada. A leitura da arte é uma etapa humana."""
+    exigir(mapa, ("publico", "base_assumida"), "Perfil de leitura", erros)
+    ordem = mapa.get("ordem_leitura")
+    if not isinstance(ordem, list) or not ordem:
+        erros.append("Informe ordem_leitura com as unidades na ordem visual auditada.")
+        return
+
+    cobertas = {k for k, u in unidades.items() if campo(u, "estado") == "coberto"}
+    posicoes = {}
+    for posicao, item in enumerate(ordem, 1):
+        chave = item.strip() if isinstance(item, str) else ""
+        if chave not in cobertas:
+            erros.append(f"ordem_leitura[{posicao}]: ID sem unidade coberta ({chave}).")
+        elif chave in posicoes:
+            erros.append(f"ordem_leitura: unidade repetida ({chave}).")
+        else:
+            posicoes[chave] = posicao
+
+    for chave in sorted(cobertas):
+        if chave not in posicoes:
+            erros.append(f"Unidade {chave}: falta em ordem_leitura.")
+        requisitos = unidades[chave].get("pre_requisitos")
+        if not isinstance(requisitos, list):
+            erros.append(f"Unidade {chave}: declare pre_requisitos após verificar o primeiro uso.")
+            continue
+        vistos = set()
+        for item in requisitos:
+            anterior = item.strip() if isinstance(item, str) else ""
+            if anterior not in cobertas:
+                erros.append(f"Unidade {chave}: pré-requisito sem cobertura ({anterior}).")
+            elif anterior in vistos:
+                erros.append(f"Unidade {chave}: pré-requisito repetido ({anterior}).")
+            elif chave in posicoes and anterior in posicoes and posicoes[anterior] >= posicoes[chave]:
+                erros.append(f"Unidade {chave}: ensine {anterior} antes desta aplicação.")
+            vistos.add(anterior)
+
+
 def conferir_mapa(mapa):
     if not isinstance(mapa, dict):
         return ["O mapa precisa ser um objeto JSON."]
@@ -65,6 +103,7 @@ def conferir_mapa(mapa):
     blocos = indexar(mapa, "blocos", erros)
     unidades = indexar(mapa, "unidades", erros)
     conferir_topicos_reconferidos(mapa, topicos, erros)
+    conferir_aprendizagem(mapa, unidades, erros)
     substantivos = set()
 
     for identificador, topico in topicos.items():

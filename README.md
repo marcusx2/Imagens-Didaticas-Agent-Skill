@@ -11,6 +11,8 @@ Skill para planejar, produzir, revisar e auditar pranchas de estudo no Codex a p
 
 ## Como a skill trabalha
 
+Informe o que o aluno já conhece, se souber. A skill identifica os conhecimentos necessários e apresenta cada conceito antes de pedir que o leitor o aplique. Por exemplo, uma prancha sobre porcentagem pode mostrar primeiro o que representa o total de 100% e depois comparar dois descontos calculados sobre bases diferentes.
+
 O padrão é uma prancha detalhada. O [planejamento](references/planejamento.md) inventaria os tópicos e liga cada ensinamento da fonte à sua evidência visual. Na [produção](references/producao.md), o ImageGen gera separadamente o bloco de cada tópico substantivo. A montagem reúne os blocos em uma única imagem. A [auditoria](references/auditoria.md) confere a cobertura no arquivo exportado, e o exportador da skill libera para entrega a versão auditada.
 
 ## Exemplos de pedidos

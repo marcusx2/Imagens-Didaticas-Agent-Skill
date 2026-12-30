@@ -9,6 +9,8 @@ A unidade de trabalho é aquilo que o leitor precisa aprender, como uma distinç
 
 ## Escopo e formato
 
+**Ensine antes de exigir.** Parta do que o público já sabe. Antes da primeira aplicação de um conceito, ensine a reconhecê-lo e mostre como ele orienta a decisão. Aplique isso também a siglas, símbolos, procedimentos e termos usados nas próprias explicações. Planeje os [pré-requisitos](references/planejamento.md#ordene-os-pré-requisitos) e confira a [primeira leitura](references/auditoria.md#simule-a-primeira-leitura) na arte final. Uma referência posterior ou o simples nome de uma categoria não bastam.
+
 - Por padrão, produza uma **prancha de estudo detalhada**. Se houver uma fonte e o usuário não indicar um recorte, cubra seu conteúdo substantivo, inclusive alíneas, condições, exceções, figuras, tabelas e anexos informativos e normativos. Um recorte limita os assuntos. Um pedido de síntese muda a profundidade. Quando houver uma referência de profundidade, use-a para calibrar as explicações dentro do escopo.
 - Pule sumários de navegação e listas de referências ou bibliografias, inclusive seus links, salvo pedido expresso. Preserve as orientações substantivas sobre quando ou como usar outra fonte.
 - Preserve a redação dos títulos, subtítulos e nomes estabelecidos pela fonte para fases, classes, categorias e outros elementos do modelo. Mantenha a numeração e as remissões usadas para localizá-los. Use paráfrases fiéis nas explicações, mantendo condições, exceções e o caráter de recomendação, permissão ou obrigação.

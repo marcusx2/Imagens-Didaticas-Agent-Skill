@@ -1,0 +1,113 @@
+"""Execute com python -m unittest discover -s scripts a partir da pasta da skill."""
+import hashlib
+import io
+import json
+import sys
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from tempfile import gettempdir
+from uuid import uuid4
+from contextlib import contextmanager
+from unittest.mock import patch
+
+import entregar_prancha as entrega
+
+
+@contextmanager
+def arquivos_de_teste():
+    prefixo = "prancha-" + uuid4().hex
+    arquivos = [Path(gettempdir()) / (prefixo + nome) for nome in ("-mapa.json", "-origem.svg", "-final.svg")]
+    try:
+        yield arquivos
+    finally:
+        for arquivo in arquivos:
+            arquivo.unlink(missing_ok=True)
+
+
+def unidade(chave, requisitos):
+    return dict(id=chave, topico="T", bloco="B", estado="coberto",
+                localizador="1", pergunta="Como reconhecer " + chave + "?",
+                resposta=chave, evidencia_planejada="exemplo", regiao=chave,
+                evidencia_observada="exemplo anotado", pre_requisitos=requisitos)
+
+
+class TesteEntrega(unittest.TestCase):
+    def setUp(self):
+        self.imagem = b'<svg xmlns="http://www.w3.org/2000/svg"><text>teste</text></svg>'
+        self.mapa = dict(
+            publico="Iniciantes", base_assumida="Leitura comum",
+            topicos=[dict(id="T", titulo="Concordância", localizador="1", tipo="substantivo")],
+            topicos_reconferidos=["T"], blocos=[dict(id="B", topico="T")],
+            ordem_leitura=["objeto", "passiva", "plural"],
+            unidades=[unidade("plural", ["passiva", "objeto"]), unidade("objeto", []),
+                      unidade("passiva", ["objeto"])],
+            arquivo_auditado_sha256=hashlib.sha256(self.imagem).hexdigest())
+
+    def erro(self, trecho):
+        self.assertIn(trecho, "\n".join(entrega.conferir_mapa(self.mapa)))
+
+    def test_ordem_visual_independente_do_inventario(self):
+        self.assertEqual(entrega.conferir_mapa(self.mapa), [])
+
+    def test_conceito_explicado_tarde(self):
+        self.mapa["ordem_leitura"] = ["passiva", "objeto", "plural"]
+        self.erro("ensine objeto antes")
+
+    def test_ciclos(self):
+        for anterior in ("objeto", "plural"):
+            with self.subTest(anterior=anterior):
+                self.mapa["unidades"][1]["pre_requisitos"] = [anterior]
+                self.erro("antes desta aplicação")
+
+    def test_ordem_incompleta_ou_malformada(self):
+        for ordem in [None, [], ["objeto"], ["objeto", "passiva", "plural", "plural"],
+                      ["objeto", "passiva", "plural", {}], "objeto"]:
+            with self.subTest(ordem=ordem):
+                self.mapa["ordem_leitura"] = ordem
+                self.erro("ordem_leitura")
+
+    def test_dependencias_invalidas(self):
+        for valor in [None, "objeto", [["objeto"]], ["objeto", " objeto "], ["inexistente"]]:
+            with self.subTest(valor=valor):
+                self.mapa["unidades"][2]["pre_requisitos"] = valor
+                self.assertTrue(entrega.conferir_mapa(self.mapa))
+
+    def test_exclusao_justificada_nao_ensina(self):
+        self.mapa["unidades"][1].update(estado="excluído com justificativa", justificativa="fora")
+        self.mapa["ordem_leitura"].remove("objeto")
+        self.erro("pré-requisito sem cobertura")
+
+    def test_migracao_explicita(self):
+        for chave in ["base_assumida", "publico", "ordem_leitura"]:
+            del self.mapa[chave]
+            self.erro(chave)
+        self.setUp()
+        del self.mapa["unidades"][0]["pre_requisitos"]
+        self.erro("declare pre_requisitos")
+
+    def test_nao_libera_unidade_parcial(self):
+        self.mapa["unidades"][1]["estado"] = "parcial"
+        self.erro("pendência de cobertura")
+
+    def test_exporta_somente_apos_conferencia(self):
+        with arquivos_de_teste() as (mapa, origem, destino):
+            origem.write_bytes(self.imagem)
+            def executar():
+                mapa.write_text(json.dumps(self.mapa), encoding="utf8")
+                args = ["entregar_prancha.py", str(mapa), str(origem), "--destino", str(destino)]
+                with patch.object(sys, "argv", args), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                    return entrega.main()
+            self.mapa["ordem_leitura"].reverse()
+            self.assertEqual(executar(), 1)
+            self.assertFalse(destino.exists())
+            self.mapa["ordem_leitura"].reverse()
+            origem.write_bytes(self.imagem + b" ")
+            self.assertEqual(executar(), 1)
+            self.assertFalse(destino.exists())
+            origem.write_bytes(self.imagem)
+            self.assertEqual(executar(), 0)
+            self.assertEqual(destino.read_bytes(), self.imagem)
+            self.assertEqual(executar(), 1)
+            self.assertEqual(destino.read_bytes(), self.imagem)
+
