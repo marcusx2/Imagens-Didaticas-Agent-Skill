@@ -4,11 +4,12 @@ Use o [mapa de cobertura](planejamento.md#use-um-mapa-de-cobertura) para registr
 
 ## Confira a abrangência além das questões
 
-Em material de estudo orientado por questões, refaça três verificações separadas antes de aprovar.
+Em toda aula temática, mesmo sem questões, refaça as verificações abaixo antes de aprovar.
 
 - **Programa.** Reconstrua o recorte a partir do pedido e do edital. Verifique cada assunto e o destino dos pré-requisitos de outras pranchas.
 - **Teoria.** Sem olhar a distribuição dos exercícios, derive novamente das referências a lista das categorias e variantes pertinentes. Confronte-a com o mapa nos dois sentidos. Na imagem, localize para cada categoria a definição, o critério, o exemplo explicado e a diferença para o caso mais confundível. Uma lista de nomes ou um exemplo único para toda uma classe não comprova o ensino de seus tipos.
-- **Aplicação.** Resolva os casos da amostra com a prancha antes de ver a resposta. Em seguida, varie uma condição ou troque a categoria por outra pertinente que não apareceu. Mostre qual evidência da arte permite resolver esse caso novo e por que a resposta muda ou permanece. Registre a verificação internamente, sem transformar a aula em lista de exercícios.
+- **Calibração.** Compare a base teórica inicial, as necessidades reveladas pelos exercícios e o resultado final. Investigue toda categoria que desapareceu. Para cada redução, confirme que o detalhe é acessório ao objetivo e que o aluno ainda consegue reconhecer, aplicar e distinguir o conceito. Sem amostra, verifique essas decisões pelo programa e pelas referências. Não deduza padrões da banca de uma amostra ausente ou repetitiva.
+- **Aplicação.** Quando houver questões, resolva-as com a prancha antes de ver as respostas e justifique também o descarte das alternativas. Para cada categoria, mesmo sem questões, teste um caso novo que varie uma condição relevante do exemplo ensinado. Mostre qual evidência da arte permite resolvê-lo e por que a resposta muda ou permanece. Registre a verificação internamente, sem transformar a aula em lista de exercícios.
 
 Se faltar uma categoria, explicação, exceção decisiva ou base para resolver a variação, mantenha a cobertura pendente mesmo que todas as questões conhecidas tenham sido resolvidas. Corrija, renderize e confira de novo. Separe lacunas da aula de ambiguidades da questão. O verificador estrutural não substitui a leitura das fontes nem o teste na imagem.
 

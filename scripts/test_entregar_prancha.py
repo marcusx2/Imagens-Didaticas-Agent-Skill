@@ -92,17 +92,84 @@ class TesteEntrega(unittest.TestCase):
 
     def estudo(self):
         conceito = dict(id="c", nome="Passiva", fonte="Manual de teste", localizador="cap. 2",
+                        aplicacao="Identificar o sujeito que recebe a ação.",
+                        contraste="Em Lia leu a carta, o sujeito pratica a ação.",
                         criterio="Sujeito paciente", exemplo_explicado="A carta foi lida. A carta recebe a ação.",
                         teste_transferencia="No plural, as cartas foram lidas. A flexão acompanha o sujeito em B.",
                         unidades=["passiva", "plural"])
         estudo = dict(escopo="Vozes verbais", revisao_questoes="Registro de conferência",
+                      quantidade_questoes=1, base_teorica=["c"],
+                      calibracao="O exemplo no plural aprofunda a concordância da passiva.",
                       conceitos=[conceito], conceitos_reconferidos=["c"])
         self.mapa["estudo_por_questoes"] = estudo
         return estudo
 
     def test_teoria_sem_questao_propria(self):
-        self.estudo()
+        self.estudo().update(quantidade_questoes=0, revisao_questoes="Sem amostra.",
+                             calibracao="A concordância decorre do capítulo de referência.")
+        self.assertEqual(entrega.conferir_mapa(self.mapa, aula=True), [])
+
+    def test_amostra_nao_altera_requisitos_de_ensino(self):
+        for n in (0, 1, 4000):
+            with self.subTest(n=n):
+                estudo = self.estudo()
+                estudo["quantidade_questoes"] = n
+                self.assertEqual(entrega.conferir_mapa(self.mapa, aula=True), [])
+                estudo["conceitos"][0]["aplicacao"] = ""
+                self.erro("aplicacao")
+                estudo["base_teorica"] = []
+                self.erro("base_teorica")
+
+    def test_contagem_exige_inteiro_nao_negativo(self):
+        for valor in (-1, True, False, 0.5, "1", None):
+            with self.subTest(valor=valor):
+                self.estudo()["quantidade_questoes"] = valor
+                self.erro("quantidade_questoes")
+
+    def test_base_inicial_valida_e_sem_duplicatas(self):
+        for ids in (None, [], ["c", " c"], [""], "c", [{}]):
+            with self.subTest(ids=ids):
+                self.estudo()["base_teorica"] = ids
+                self.erro("base_teorica")
+
+    def test_modo_aula_exige_inventario_sem_afetar_documentos(self):
         self.assertEqual(entrega.conferir_mapa(self.mapa), [])
+        erros = entrega.conferir_mapa(self.mapa, aula=True)
+        self.assertIn("estudo_por_questoes", " ".join(erros))
+
+    def test_amostra_so_de_relativos_nao_limita_a_aula_de_pronomes(self):
+        estudo = self.estudo()
+        tipos = ["relativo", "interrogativo"]
+        self.mapa["topicos"][0]["titulo"] = "Pronomes"
+        self.mapa["ordem_leitura"] = tipos.copy()
+        self.mapa["unidades"] = [unidade(tipo, []) for tipo in tipos]
+        estudo.update(escopo="Contraste entre relativos e interrogativos", base_teorica=tipos.copy(),
+                      calibracao="Preservar ambos os usos de que para permitir a distinção.",
+                      revisao_questoes="A amostra contém apenas relativos.",
+                      conceitos_reconferidos=tipos.copy(), conceitos=[])
+        for tipo, criterio, exemplo, transferencia in [
+            ("relativo", "Retoma um antecedente", "O livro que li. Que retoma livro.",
+             "A carta que chegou. Que retoma carta e é sujeito de chegou."),
+            ("interrogativo", "Introduz uma pergunta sobre identidade",
+             "Que livro sumiu? Que pergunta qual livro.",
+             "Ignoro que livro sumiu. Que mantém a pergunta na forma indireta.")]:
+            estudo["conceitos"].append(dict(id=tipo, nome=tipo, fonte="Manual de teste",
+                aplicacao="Repor o nome ou identificar a pergunta.",
+                contraste="O relativo retoma um nome e o interrogativo pede identificação.",
+                localizador="Pronomes", criterio=criterio, exemplo_explicado=exemplo,
+                teste_transferencia=transferencia, unidades=[tipo]))
+        self.assertEqual(entrega.conferir_mapa(self.mapa), [])
+        extra = estudo["conceitos"].pop()
+        self.erro("interrogativo: falta no inventário teórico")
+        estudo["conceitos_reconferidos"].remove("interrogativo")
+        self.erro("interrogativo: a base teórica perdeu uma categoria")
+        estudo["conceitos"].append(extra)
+        estudo["conceitos_reconferidos"].append("interrogativo")
+        # Também é válido descobrir uma categoria durante a calibração.
+        estudo["base_teorica"] = ["relativo"]
+        self.assertEqual(entrega.conferir_mapa(self.mapa, aula=True), [])
+        extra["exemplo_explicado"] = ""
+        self.erro("exemplo_explicado")
 
     def test_categoria_descoberta_na_auditoria(self):
         self.estudo()["conceitos_reconferidos"].append("reflexiva")
@@ -116,7 +183,8 @@ class TesteEntrega(unittest.TestCase):
                 self.assertTrue(entrega.conferir_mapa(self.mapa))
 
     def test_categoria_so_nomeada_nao_basta(self):
-        for campo in ("fonte", "localizador", "criterio", "exemplo_explicado", "teste_transferencia"):
+        for campo in ("fonte", "localizador", "criterio", "aplicacao", "contraste",
+                      "exemplo_explicado", "teste_transferencia"):
             with self.subTest(campo=campo):
                 self.estudo()["conceitos"][0][campo] = " "
                 self.erro(campo)
@@ -135,7 +203,8 @@ class TesteEntrega(unittest.TestCase):
         for valor in (None, [], {}, False):
             self.mapa["estudo_por_questoes"] = valor
             self.assertTrue(entrega.conferir_mapa(self.mapa))
-        for chave in ("escopo", "revisao_questoes", "conceitos"):
+        for chave in ("escopo", "revisao_questoes", "conceitos", "base_teorica",
+                      "quantidade_questoes", "calibracao"):
             del self.estudo()[chave]
             self.erro(chave)
 
@@ -144,9 +213,11 @@ class TesteEntrega(unittest.TestCase):
             origem.write_bytes(self.imagem)
             def executar():
                 mapa.write_text(json.dumps(self.mapa), encoding="utf8")
-                args = ["entregar_prancha.py", str(mapa), str(origem), "--destino", str(destino)]
+                args = ["entregar_prancha.py", str(mapa), str(origem), "--aula", "--destino", str(destino)]
                 with patch.object(sys, "argv", args), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
                     return entrega.main()
+            self.assertEqual(executar(), 1)
+            self.assertFalse(destino.exists())
             self.estudo()["conceitos_reconferidos"].append("omitido")
             self.assertEqual(executar(), 1)
             self.assertFalse(destino.exists())

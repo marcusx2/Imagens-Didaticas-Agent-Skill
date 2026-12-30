@@ -94,25 +94,41 @@ def conferir_aprendizagem(mapa, unidades, erros):
             vistos.add(anterior)
 
 
-def conferir_abrangencia(mapa, unidades, erros):
+def ids_conceituais(estudo, nome, erros):
+    lista = estudo.get(nome)
+    if not isinstance(lista, list) or not lista or any(
+        not isinstance(item, str) or not item.strip() for item in lista
+    ):
+        erros.append(f"Informe uma lista não vazia de IDs em {nome}.")
+        return None
+    ids = {item.strip() for item in lista}
+    if len(ids) != len(lista):
+        erros.append(f"Há IDs repetidos em {nome}.")
+    return ids
+
+
+def conferir_abrangencia(mapa, unidades, erros, *, aula=False):
     """Confere o inventário declarado. Não infere categorias de enunciados."""
     if "estudo_por_questoes" not in mapa:
+        if aula:
+            erros.append("Aula temática: inclua estudo_por_questoes mesmo sem exercícios.")
         return
     estudo = mapa["estudo_por_questoes"]
     if not isinstance(estudo, dict):
         erros.append("estudo_por_questoes deve ser um objeto.")
         return
-    exigir(estudo, ("escopo", "revisao_questoes"), "Estudo por questões", erros)
+    exigir(estudo, ("escopo", "revisao_questoes", "calibracao"), "Aula temática", erros)
+    quantidade = estudo.get("quantidade_questoes")
+    if type(quantidade) is not int or quantidade < 0:
+        erros.append("Informe quantidade_questoes como inteiro não negativo.")
     conceitos = indexar(estudo, "conceitos", erros)
-    lista = estudo.get("conceitos_reconferidos")
-    if not isinstance(lista, list) or not lista or any(
-        not isinstance(item, str) or not item.strip() for item in lista
-    ):
-        erros.append("Informe conceitos_reconferidos após a segunda leitura teórica.")
-    else:
-        revistos = {item.strip() for item in lista}
-        if len(revistos) != len(lista):
-            erros.append("Há IDs repetidos em conceitos_reconferidos.")
+    # A calibração pode revelar novas categorias sem apagar as já previstas.
+    base = ids_conceituais(estudo, "base_teorica", erros)
+    if base is not None:
+        for chave in sorted(base - conceitos.keys()):
+            erros.append(f"Conceito {chave}: a base teórica perdeu uma categoria na calibração.")
+    revistos = ids_conceituais(estudo, "conceitos_reconferidos", erros)
+    if revistos is not None:
         for chave in sorted(revistos - conceitos.keys()):
             erros.append(f"Conceito {chave}: falta no inventário teórico.")
         for chave in sorted(conceitos.keys() - revistos):
@@ -121,7 +137,7 @@ def conferir_abrangencia(mapa, unidades, erros):
     for chave, conceito in conceitos.items():
         ref = f"Conceito {chave}"
         exigir(conceito, ("nome", "fonte", "localizador", "criterio",
-                          "exemplo_explicado", "teste_transferencia"), ref, erros)
+                          "aplicacao", "contraste", "exemplo_explicado", "teste_transferencia"), ref, erros)
         ids = conceito.get("unidades")
         if not isinstance(ids, list) or not ids:
             erros.append(f"{ref}: indique as unidades que ensinam o conceito.")
@@ -136,7 +152,7 @@ def conferir_abrangencia(mapa, unidades, erros):
             vistos.add(uid)
 
 
-def conferir_mapa(mapa):
+def conferir_mapa(mapa, *, aula=False):
     if not isinstance(mapa, dict):
         return ["O mapa precisa ser um objeto JSON."]
 
@@ -146,7 +162,7 @@ def conferir_mapa(mapa):
     unidades = indexar(mapa, "unidades", erros)
     conferir_topicos_reconferidos(mapa, topicos, erros)
     conferir_aprendizagem(mapa, unidades, erros)
-    conferir_abrangencia(mapa, unidades, erros)
+    conferir_abrangencia(mapa, unidades, erros, aula=aula)
     substantivos = set()
 
     for identificador, topico in topicos.items():
@@ -235,13 +251,14 @@ def main():
     parser.add_argument("imagem", type=Path, help="Imagem de conferência auditada")
     parser.add_argument("--destino", type=Path, help="Caminho da entrega final")
     parser.add_argument("--substituir", action="store_true", help="Substitui o destino autorizado")
+    parser.add_argument("--aula", action="store_true", help="Exige o inventário teórico de uma aula temática")
     args = parser.parse_args()
     if args.substituir and args.destino is None:
         parser.error("--substituir requer --destino.")
 
     try:
         mapa = json.loads(args.mapa.read_text(encoding="utf-8-sig"))
-        erros = conferir_mapa(mapa)
+        erros = conferir_mapa(mapa, aula=args.aula)
         if erros:
             print("\n".join(erros), file=sys.stderr)
             return 1

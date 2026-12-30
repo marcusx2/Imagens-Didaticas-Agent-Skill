@@ -9,9 +9,27 @@ Skill para planejar, produzir, revisar e auditar pranchas de estudo no Codex a p
 1. Extraia o ZIP e coloque a pasta **imagens-didaticas** em **~/.codex/skills/**, com o [SKILL.md](SKILL.md) diretamente dentro da pasta.
 2. No Codex, mencione **$imagens-didaticas** na sua solicitação.
 
-## Como a skill trabalha
+## Duas formas de estudar
 
-Você pode enviar o assunto do edital e questões de provas anteriores. A skill usa as questões para avaliar a profundidade necessária e consulta referências do assunto para incluir categorias, diferenças e exceções que a amostra deixou de fora. Por exemplo, uma aula sobre pronomes inclui exemplos dos diferentes tipos mesmo que as questões enviadas tratem apenas de relativos. Se quiser estudar só um tipo ou usar exclusivamente o material enviado, indique esse limite no pedido.
+### 1. Aprender um assunto ou subtópico
+
+> Use $imagens-didaticas para criar uma aula sobre pronomes. Considere o edital e as questões anexas. Mostre como reconhecer cada tipo em uma frase.
+
+Você pode pedir uma aula sobre um assunto mesmo sem enviar questões. A skill consulta a teoria e o programa para identificar o que ensinar. Se houver exercícios, eles ajudam a ajustar a abrangência e o nível de detalhe, a escolher exemplos e a antecipar dificuldades.
+
+Por exemplo, se a única questão tratar de pronomes relativos, uma aula sobre pronomes ainda explica como reconhecer e usar cada tipo, com exemplos. A questão pode indicar que vale aprofundar a concordância dos relativos. Se quiser estudar só um tipo ou usar exclusivamente o material enviado, indique esse limite no pedido.
+
+### 2. Estudar uma norma ou um documento na íntegra
+
+> Use $imagens-didaticas para explicar a norma anexa na íntegra. Preserve a numeração das seções e mostre como aplicar os requisitos e suas exceções.
+
+Envie o documento completo e indique a edição desejada. A skill segue a estrutura da fonte e explica todo o conteúdo substantivo, incluindo definições, alíneas, condições, exceções, notas, figuras, tabelas e anexos informativos e normativos. Cada tópico com conteúdo próprio recebe um bloco. A prancha distingue obrigações, recomendações e permissões.
+
+Você pode enviar questões para orientar os exemplos. Mesmo as seções sem questões recebem cobertura integral. Se alguma parte estiver ausente ou ilegível, a skill informa o que ficou sem verificação.
+
+**Como escolher quando há uma norma nos dois pedidos?** Se você pedir uma aula sobre controle de acesso com apoio da norma, a skill seleciona as partes pertinentes ao assunto. Se pedir para estudar a norma inteira, a prancha também ensina os demais assuntos do documento.
+
+## Como a skill trabalha
 
 Os títulos indicam o que você vai aprender em cada bloco. Quando um título da fonte é genérico, a prancha conserva o original e acrescenta um subtítulo que explica o assunto.
 

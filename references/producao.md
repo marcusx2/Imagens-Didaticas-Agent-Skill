@@ -21,18 +21,22 @@ Organize a leitura do exemplo conhecido até a regra e sua aplicação. Mostre a
 - Aplique o [critério de entrega](auditoria.md#decida-se-a-prancha-está-pronta) ao arquivo de conferência. Confira dimensões, codificação e legibilidade no zoom de leitura e registre sua soma SHA‑256 no mapa após a auditoria. Se alterar o arquivo, confira novamente as regiões afetadas e atualize a soma.
 - Para uma entrega final, execute o [exportador](../scripts/entregar_prancha.py) com o mapa, o arquivo auditado e o caminho final. O exportador verifica os vínculos e estados do mapa, confere a soma e grava uma cópia idêntica. Se apontar pendências, resolva-as no mapa ou na arte conforme a causa e repita a conferência. Use `--destino` na entrega final. Sem essa opção, o script roda a verificação sem gravar. Use `--substituir` quando o usuário tiver pedido substituir o arquivo existente.
 
+  Para aulas sobre um tema, use sempre `--aula`, inclusive na verificação sem gravação e quando não houver questões. Omita essa opção em trabalhos de outro tipo, como a apresentação fiel de um documento.
+
   ```text
-  python <pasta-da-skill>/scripts/entregar_prancha.py mapa.json prancha-conferida.jpg --destino prancha-final.jpg
+  python <pasta-da-skill>/scripts/entregar_prancha.py mapa.json prancha-conferida.jpg --aula --destino prancha-final.jpg
   ```
 
 - Entregue o mapa quando solicitado. Preserve a versão entregue, o mestre, os blocos usados e o mapa. Mantenha o original fornecido separado de qualquer revisão, salvo pedido de substituição. Limpe temporários descartados dentro do projeto ativo, com os caminhos conferidos.
 
 ## Prepare o mapa para a entrega
 
-Para uma aula cujo escopo é um assunto estudado a partir de questões, inclua no mapa o objeto `estudo_por_questoes`. Ao reutilizar um mapa desse tipo criado antes desta instrução, complete-o. O exportador confere o objeto quando presente. Não consegue deduzir o tipo de pedido nem descobrir por conta própria categorias ausentes de ambas as leituras. Mapas de outros tipos de material continuam válidos sem esse objeto.
+Para toda aula temática, inclua o objeto `estudo_por_questoes`, mesmo com zero exercícios. O nome do campo foi mantido para reutilizar os mapas existentes. Complete mapas anteriores pela releitura das fontes, sem preencher lacunas com dados presumidos. O exportador exige o objeto com `--aula` e sempre o verifica quando presente. Mapas de outros trabalhos continuam válidos sem esse objeto. O script não reconhece o tipo de pedido sozinho nem pode avaliar se uma explicação ensina o conceito.
 
-- `escopo` registra o assunto, os limites do pedido e a referência ao programa quando disponível. Em `revisao_questoes`, descreva o resultado da conferência das questões ou indique o registro detalhado da revisão.
-- `conceitos` lista uma entrada por categoria pertinente, inclusive sem questão associada. Informe `id`, `nome`, `fonte`, `localizador`, `criterio`, `exemplo_explicado`, `teste_transferencia` e `unidades`. O último campo é uma lista de IDs de unidades cobertas na imagem. Os demais são textos. Registre em `teste_transferencia` o que foi variado, a resposta justificada e a região que permite chegar a ela. Não registre um exercício fictício como cobrança real.
+- `escopo` registra o assunto, os limites do pedido e a referência ao programa quando disponível. Em `base_teorica`, liste os IDs das categorias pertinentes identificadas nas referências antes da calibração. Preserve essa lista para comparar com o inventário final. Se houver erro no recorte inicial, documente a correção e refaça a análise da base.
+- `quantidade_questoes` é o número inteiro de questões examinadas. Em `revisao_questoes`, descreva o resultado ou indique o registro detalhado. Com zero, declare a ausência de amostra. Se havia itens obrigatórios inacessíveis, registre a pendência e não declare a revisão concluída.
+- Em `calibracao`, justifique o que manteve, acrescentou, aprofundou ou reduziu e o efeito sobre a aprendizagem. Sem amostra, explique as decisões pelo programa, pelo público e pela teoria. A quantidade nunca altera os requisitos de aprovação.
+- `conceitos` lista uma entrada por categoria pertinente, inclusive sem questão associada. Informe `id`, `nome`, `fonte`, `localizador`, `criterio`, `aplicacao`, `contraste`, `exemplo_explicado`, `teste_transferencia` e `unidades`. O último campo é uma lista de IDs de unidades cobertas na imagem. Os demais são textos. Em `aplicacao`, descreva como usar o critério. Em `contraste`, explique o que distingue um caso próximo. Em `teste_transferencia`, registre o que foi variado, a resposta justificada e a região que permite chegar a ela. Não registre um exercício fictício como cobrança real.
 - `conceitos_reconferidos` lista os IDs recuperados na segunda leitura teórica independente. Atribua IDs novos aos conceitos descobertos nessa leitura e corrija o inventário e a imagem antes de aprovar.
 
 Na composição, dimensione cada categoria pelo que o aluno deve conseguir distinguir. Pode haver vários exemplos na mesma tabela, desde que cada categoria tenha sua própria explicação legível.
