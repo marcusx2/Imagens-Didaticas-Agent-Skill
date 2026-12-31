@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from entregar_prancha import campo, conferir_mapa, exigir, indexar
+from entregar_prancha import campo, conferir_arquivo_teorico, conferir_mapa, exigir, indexar
 
 
 def ler_json(caminho):
@@ -27,11 +27,13 @@ def conferir_serie(caminho):
         if not campo(aula, "mapa") or not campo(aula, "imagem"):
             continue
         try:
-            mapa = ler_json(caminho.parent / campo(aula, "mapa"))
-            falhas = conferir_mapa(mapa, aula=True)
+            local = caminho.parent / campo(aula, "mapa")
+            mapa = ler_json(local)
+            falhas = conferir_mapa(mapa, aula=True, historico=True)
             if falhas:
                 erros.extend(f"{nome}: {erro}" for erro in falhas)
                 continue
+            conferir_arquivo_teorico(mapa, local)
             imagem = (caminho.parent / campo(aula, "imagem")).resolve()
             if imagem in arquivos:
                 erros.append(f"{nome}: arquivo de imagem repetido.")

@@ -32,6 +32,15 @@ def unidade(chave, requisitos):
                 evidencia_observada="exemplo anotado", pre_requisitos=requisitos)
 
 
+def etapas(n):
+    return dict(arquivo="teoria.svg", sha256=hashlib.sha256(b"teoria").hexdigest(),
+                auditoria_teoria="A ação e seus participantes estão identificados.",
+                regiao="Aplicações ao fim da aula", unidades_aplicacao=["plural"],
+                revisadas=[str(i) for i in range(n)],
+                aplicacoes=[dict(id="plural", questoes=["0"], distincao="Identificar o termo retomado.")],
+                conferencia_final="Retomada do plural demonstrada no exemplo final.")
+
+
 class DadosDeAula:
     def setUp(self):
         self.imagem = b'<svg xmlns="http://www.w3.org/2000/svg"><text>teste</text></svg>'
@@ -52,7 +61,7 @@ class DadosDeAula:
                         teste_transferencia="No plural, as cartas foram lidas. A flexão acompanha o sujeito em B.",
                         unidades=["passiva", "plural"])
         estudo = dict(escopo="Vozes verbais", revisao_questoes="Registro de conferência",
-                      quantidade_questoes=1, base_teorica=["c"],
+                      quantidade_questoes=0, base_teorica=["c"],
                       calibracao="O exemplo no plural aprofunda a concordância da passiva.",
                       conceitos=[conceito], conceitos_reconferidos=["c"])
         self.mapa["estudo_por_questoes"] = estudo
@@ -116,6 +125,8 @@ class TesteEntrega(DadosDeAula, unittest.TestCase):
             with self.subTest(n=n):
                 estudo = self.estudo()
                 estudo["quantidade_questoes"] = n
+                if n:
+                    estudo["etapas"] = etapas(n)
                 self.assertEqual(entrega.conferir_mapa(self.mapa, aula=True), [])
                 estudo["conceitos"][0]["aplicacao"] = ""
                 self.erro("aplicacao")
@@ -160,6 +171,11 @@ class TesteEntrega(DadosDeAula, unittest.TestCase):
                 contraste="O relativo retoma um nome e o interrogativo pede identificação.",
                 localizador="Pronomes", criterio=criterio, exemplo_explicado=exemplo,
                 teste_transferencia=transferencia, unidades=[tipo]))
+        estudo.update(quantidade_questoes=1, etapas=etapas(1))
+        self.mapa["unidades"].append(unidade("aplicacao", tipos.copy()))
+        self.mapa["ordem_leitura"].append("aplicacao")
+        estudo["etapas"]["unidades_aplicacao"] = ["aplicacao"]
+        estudo["etapas"]["aplicacoes"][0].update(id="aplicacao", distincao="Retomar o antecedente do relativo.")
         self.assertEqual(entrega.conferir_mapa(self.mapa), [])
         extra = estudo["conceitos"].pop()
         self.erro("interrogativo: falta no inventário teórico")

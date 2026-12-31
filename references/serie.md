@@ -6,11 +6,15 @@ Ao começar qualquer aula temática e ao receber material novo, procure no pedid
 
 Para vários tópicos numa única imagem, faça a mesma análise entre blocos e use os localizadores internos. Preserve o número de arquivos solicitado. Ao apresentar um documento integral, mantenha toda a matéria na própria prancha e a hierarquia da fonte. Remissões externas servem apenas para aprofundamento nesse caso.
 
+## Aulas com questões
+
+Na primeira etapa leia as necessidades conceituais recebidas sem usar a distribuição das questões. Faça o teste de pertinência antes do roteiro e repita-o nas aplicações. Por exemplo, em compreensão, ensine a reconhecer a mesma informação em outras palavras. Reserve técnicas de paráfrase à aula de reescrita quando ela existir. Durante a segunda etapa, ligue cada nova reserva à evidência que a motivou. Registre pendências sem produzir outras aulas fora do pedido. Use o arquivo final para conferir vínculos entre imagens.
+
 ## Distribua os conceitos
 
 1. Liste os tópicos conhecidos pelos nomes do programa e por códigos estáveis. Para cada necessidade revelada pela teoria, pelos exemplos ou por uma questão, pergunte o que o aluno precisa fazer aqui e em qual aula aprenderá a fazer isso em outros contextos. Descarte menções incidentais sem função didática.
 2. Escolha o destino pelo objetivo de aprendizagem e pelo escopo das aulas. Ensine integralmente no próprio tópico o que lhe for central ou não tiver destino melhor. Se o conceito sustentar outra tarefa, reserve o ensino completo no tópico mais adequado. Preserve a classificação e o texto da questão. Registre separadamente cada uso do mesmo conceito.
-3. Mantenha um registro compartilhado entre etapas. Para cada relação anote a origem, a evidência que motivou a decisão, o conceito, o destino, o que ensinar lá e a aplicação que ficará aqui. Considere cada reserva no inventário do destino antes do roteiro, mesmo com zero questões locais. Inclua ali a teoria pertinente, as variantes, os exemplos e os contrastes. Se o destino já estiver pronto, confira o bloco existente e reabra a aula se faltar ensino.
+3. Mantenha um registro compartilhado entre etapas. Para cada relação anote a origem, a evidência que motivou a decisão, o conceito, o destino, o que ensinar lá e a aplicação que ficará aqui. Considere cada reserva no inventário do destino antes do roteiro, mesmo com zero questões locais. Inclua ali a teoria pertinente, as variantes, os exemplos e os contrastes. Se o destino já estiver pronto, confira o bloco existente e registre a revisão pendente se faltar ensino. Reabra a aula dentro do escopo autorizado.
 4. Ao encontrar informação melhor, atualize a decisão em todas as aulas afetadas. Se o destino desaparecer, redistribua a obrigação ou ensine na origem. Confira novamente os exemplos e as remissões nas duas pontas. Nunca dê uma reserva por atendida pela simples existência do tópico.
 
 ## Oriente a leitura

@@ -9,17 +9,26 @@ Skill para planejar, produzir, revisar e auditar pranchas de estudo no Codex a p
 1. Extraia o ZIP e coloque a pasta **imagens-didaticas** em **~/.codex/skills/**, com o [SKILL.md](SKILL.md) diretamente dentro da pasta.
 2. No Codex, mencione **$imagens-didaticas** na sua solicitação.
 
-## Duas formas de estudar
+## Como usar
 
-### 1. Aprender um assunto ou subtópico
+### 1. Aprender um assunto sem questões
 
-> Use $imagens-didaticas para criar uma aula sobre pronomes. Considere o edital e as questões anexas. Mostre como reconhecer cada tipo em uma frase.
+> Use $imagens-didaticas para criar uma aula sobre pronomes. Mostre como reconhecer cada tipo em uma frase.
 
-Você pode pedir uma aula sobre um assunto mesmo sem enviar questões. A skill consulta a teoria e o programa para identificar o que ensinar. Se houver exercícios, eles ajudam a ajustar a abrangência e o nível de detalhe, a escolher exemplos e a antecipar dificuldades.
+A skill pesquisa a teoria, compara referências adequadas ao seu nível e organiza uma sequência de explicações e exemplos. Você pode indicar o edital, delimitar um subtópico ou pedir o uso exclusivo dos materiais enviados.
 
-Por exemplo, se a única questão tratar de pronomes relativos, uma aula sobre pronomes ainda explica como reconhecer e usar cada tipo, com exemplos. A questão pode indicar que vale aprofundar a concordância dos relativos. Se quiser estudar só um tipo ou usar exclusivamente o material enviado, indique esse limite no pedido.
+### 2. Estudar um assunto com questões
 
-#### Quando os assuntos fazem parte de uma série
+> Use $imagens-didaticas para ensinar pronomes com base no edital e nas questões anexas da banca.
+
+Você recebe uma imagem com duas partes. Ao enviar questões para uma aula, o processo é automático.
+
+1. **Aula teórica.** A skill prepara e confere a aula completa a partir das referências. Mesmo que as questões só tratem de pronomes relativos, uma aula sobre pronomes ensina também os outros tipos.
+2. **Aplicações de prova.** A skill analisa as questões e reúne dificuldades semelhantes. Exemplos novos mostram como reconhecer armadilhas e aplicar a teoria em outros contextos. Uma questão isolada permite demonstrar uma aplicação. Para apontar tendências da banca, é preciso evidência suficiente.
+
+Se surgir uma lacuna essencial, a skill consulta a teoria, corrige a explicação e confere o resultado. Você pode pedir uma organização diferente ou a resolução de uma questão específica.
+
+### Quando os assuntos fazem parte de uma série
 
 Se você estiver estudando vários tópicos em sequência, a skill organiza as aulas em conjunto automaticamente, mesmo que você peça uma imagem por vez. No início de cada imagem, você vê o que estudar antes e para quê. As sugestões de aprofundamento ficam separadas dos pré-requisitos.
 
@@ -27,7 +36,7 @@ Por exemplo, em uma aula de interpretação, você pode aprender que “o bairro
 
 Para estudar em qualquer ordem, peça “Quero imagens independentes, sem referências entre elas”. Uma aula avulsa já inclui o que você precisa para acompanhá-la.
 
-### 2. Estudar uma norma ou um documento na íntegra
+### 3. Estudar uma norma ou um documento na íntegra
 
 > Use $imagens-didaticas para explicar a norma anexa na íntegra. Preserve a numeração das seções e mostre como aplicar os requisitos e suas exceções.
 

@@ -1,6 +1,6 @@
 ---
 name: imagens-didaticas
-description: Planeje, produza, revise ou audite pranchas de estudo e infográficos que ensinam conceitos, decisões e procedimentos com evidências visuais vinculadas à fonte.
+description: Planeje, produza, revise ou audite pranchas de estudo e infográficos que ensinam conceitos, decisões e procedimentos sobre temas, editais e documentos integrais. Em aulas com exercícios, desenvolva primeiro a teoria e depois as aplicações de prova.
 ---
 
 # Imagens didáticas
@@ -15,11 +15,13 @@ Use texto contínuo para explicar e conectar ideias, exemplos comentados para en
 
 ## Escopo e formato
 
+**Escolha pelo objetivo do pedido.** Para um documento integral, preserve a estrutura e a cobertura da fonte, mesmo com questões anexas. Para uma aula temática sem exercícios, ensine a teoria com exemplos autorais. Para uma aula temática com questões ou análises anteriores, siga automaticamente as [duas etapas independentes](references/etapas.md), salvo orientação expressa em contrário. Resolva exercícios avulsos no recorte solicitado.
+
 **Para ensinar um tema, siga esta ordem de prioridade.** Respeite primeiro o recorte solicitado. Diferencie uma aula sobre um assunto de uma resolução avulsa ou da apresentação fiel de uma fonte delimitada.
 
 1. **Fundamente a aula.** Com zero, uma ou muitas questões, estude o programa e consulte referências teóricas confiáveis. Faça o [inventário conceitual](references/planejamento.md#delimite-o-assunto-além-da-amostra) de todas as categorias pertinentes, inclusive as sem ocorrência.
 2. **Garanta a aprendizagem de cada categoria.** Ensine significado, reconhecimento, aplicação e distinção de casos próximos, com exemplo próprio explicado. Inclua pré-requisitos, condições, variantes e exceções relevantes.
-3. **Calibre abrangência e profundidade.** Examine as questões disponíveis para descobrir lacunas, delimitar aplicações e ajustar o detalhe das explicações. A frequência de cobrança não determina o valor da teoria. A ausência de questões nunca basta para excluir ou tratar superficialmente um conceito.
+3. **Separe a cobrança.** Conclua, confira e preserve a imagem teórica antes de estudar as questões. Depois agrupe as dificuldades por princípio e acrescente uma região final com aplicações novas. Corrija a teoria apenas por necessidade conceitual confirmada e documentada. A frequência de cobrança não decide quais categorias ensinar.
 4. **Corte apenas o acessório.** Só reduza uma digressão quando preservar os três requisitos anteriores. [Teste a transferência](references/auditoria.md#confira-a-abrangência-além-das-questões) para casos novos. Se faltar espaço, reorganize a prancha.
 
 **Integre as aulas de uma série por padrão.** Ao reconhecer um percurso com vários tópicos ou subtópicos, siga o [planejamento integrado](references/serie.md) mesmo que o usuário peça uma aula por vez. Respeite a opção por imagens independentes. Registre onde ensinar cada conceito e onde aplicá-lo. Oriente a ordem de estudo na abertura e retome o essencial antes do uso. Verifique as duas imagens antes de considerar a relação atendida. Preserve o escopo de aulas avulsas e documentos integrais.

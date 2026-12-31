@@ -107,7 +107,7 @@ def ids_conceituais(estudo, nome, erros):
     return ids
 
 
-def conferir_abrangencia(mapa, unidades, erros, *, aula=False):
+def conferir_abrangencia(mapa, unidades, erros, *, aula=False, historico=False):
     """Confere o inventário declarado. Não infere categorias de enunciados."""
     if "estudo_por_questoes" not in mapa:
         if aula:
@@ -151,6 +151,87 @@ def conferir_abrangencia(mapa, unidades, erros, *, aula=False):
                 erros.append(f"{ref}: unidade sem cobertura ({uid}).")
             vistos.add(uid)
 
+    # A consulta de séries pode incluir mapas anteriores à separação das etapas.
+    if not historico or "etapas" in estudo or "orientacao_usuario" in estudo:
+        conferir_etapas(mapa, estudo, unidades, conceitos, base, erros)
+
+
+def conferir_etapas(mapa, estudo, unidades, conceitos, base, erros):
+    """Valida a separação declarada, sem inferir intenção nem qualidade didática."""
+    n = estudo.get("quantidade_questoes")
+    if type(n) is not int or n < 0:
+        return
+    if "orientacao_usuario" in estudo:
+        exigir(estudo, ("orientacao_usuario",), "Exceção solicitada", erros)
+        if "etapas" in estudo:
+            erros.append("Escolha entre etapas e orientação alternativa do usuário.")
+        return
+    if not n:
+        if "etapas" in estudo:
+            erros.append("Sem questões, remova as etapas de cobrança.")
+        return
+    etapas = estudo.get("etapas")
+    if not isinstance(etapas, dict):
+        erros.append("Aula com questões: registre as duas etapas em estudo_por_questoes.etapas.")
+        return
+    exigir(etapas, ("arquivo", "auditoria_teoria", "regiao", "conferencia_final"),
+           "Etapas da aula", erros)
+    nome = campo(etapas, "arquivo")
+    if nome in (".", "..") or any(c in nome for c in ("/", "\\", ":", "\0")):
+        erros.append("Indique apenas o nome do arquivo teórico ao lado do mapa.")
+    resumo = campo(etapas, "sha256").lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", resumo) or resumo == campo(mapa, "arquivo_auditado_sha256").lower():
+        erros.append("Informe o SHA256 da teoria anterior à inclusão das aplicações.")
+    aplicacoes = ids_conceituais(etapas, "unidades_aplicacao", erros) or set()
+    ordem = mapa.get("ordem_leitura")
+    if isinstance(ordem, list) and all(isinstance(u, str) for u in ordem):
+        sequencia = [u.strip() for u in ordem]
+        if len(sequencia) <= len(aplicacoes) or set(sequencia[-len(aplicacoes):]) != aplicacoes:
+            erros.append("A região de aplicações deve suceder a teoria na ordem de leitura.")
+    for uid in sorted(aplicacoes):
+        if uid not in unidades or campo(unidades[uid], "estado") != "coberto":
+            erros.append(f"Aplicação sem cobertura em {uid}.")
+    for chave in (base or set()) & conceitos.keys():
+        ids = conceitos[chave].get("unidades")
+        if isinstance(ids, list) and not any(
+            isinstance(u, str) and u.strip() not in aplicacoes for u in ids
+        ):
+            erros.append(f"Falta ensino na teoria para {chave}.")
+    revisadas = ids_conceituais(etapas, "revisadas", erros) or set()
+    if len(revisadas) != n:
+        erros.append("Total de questões distintas em revisadas diverge de quantidade_questoes.")
+    fontes = indexar(etapas, "aplicacoes", erros)
+    questoes = set()
+    if fontes.keys() != aplicacoes:
+        erros.append("Ligue cada unidade de aplicação às suas evidências.")
+    for uid, registro in fontes.items():
+        exigir(registro, ("distincao",), f"Aplicação {uid}", erros)
+        questoes.update(ids_conceituais(registro, "questoes", erros) or ())
+    if not questoes <= revisadas:
+        erros.append("Aplicação cita questão fora da revisão.")
+    ajustes = etapas.get("correcoes", [])
+    if not isinstance(ajustes, list):
+        erros.append("correcoes deve ser uma lista.")
+    elif ajustes:
+        for uid, ajuste in indexar(etapas, "correcoes", erros).items():
+            exigir(ajuste, ("lacuna", "fonte", "revisao"), f"Correção {uid}", erros)
+            if uid in aplicacoes or uid not in unidades or campo(unidades[uid], "estado") != "coberto":
+                erros.append(f"Correção sem unidade teórica coberta em {uid}.")
+
+
+def conferir_arquivo_teorico(mapa, caminho, destino=None):
+    etapas = mapa.get("estudo_por_questoes", {}).get("etapas")
+    if not etapas:
+        return
+    arquivo = caminho.with_name(campo(etapas, "arquivo"))
+    if arquivo.is_symlink() or not arquivo.is_file() or not arquivo.stat().st_size:
+        raise ValueError("Falta a cópia teórica local e não vazia ao lado do mapa.")
+    if destino and arquivo.resolve() == destino.resolve():
+        raise ValueError("Não substitua a cópia teórica pela entrega.")
+    if hashlib.sha256(arquivo.read_bytes()).hexdigest() != campo(etapas, "sha256").lower():
+        raise ValueError("A cópia teórica difere do registro da primeira etapa.")
+
+
 
 def conferir_percurso(mapa, erros, *, obrigatorio=False):
     """Verifica o roteiro declarado sem inferir continuidade da imagem."""
@@ -192,7 +273,7 @@ def conferir_percurso(mapa, erros, *, obrigatorio=False):
         erros.append("A sequência das seções do percurso diverge de ordem_leitura.")
 
 
-def conferir_mapa(mapa, *, aula=False, percurso=False):
+def conferir_mapa(mapa, *, aula=False, percurso=False, historico=False):
     if not isinstance(mapa, dict):
         return ["O mapa precisa ser um objeto JSON."]
 
@@ -203,7 +284,7 @@ def conferir_mapa(mapa, *, aula=False, percurso=False):
     conferir_topicos_reconferidos(mapa, topicos, erros)
     conferir_aprendizagem(mapa, unidades, erros)
     conferir_percurso(mapa, erros, obrigatorio=percurso)
-    conferir_abrangencia(mapa, unidades, erros, aula=aula)
+    conferir_abrangencia(mapa, unidades, erros, aula=aula, historico=historico)
     substantivos = set()
 
     for identificador, topico in topicos.items():
@@ -305,6 +386,7 @@ def main():
             print("\n".join(erros), file=sys.stderr)
             return 1
 
+        conferir_arquivo_teorico(mapa, args.mapa, args.destino)
         conteudo = args.imagem.read_bytes()
         esperado = campo(mapa, "arquivo_auditado_sha256").lower()
         if not conteudo or hashlib.sha256(conteudo).hexdigest() != esperado:
