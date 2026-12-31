@@ -13,9 +13,20 @@ Em toda aula temática, mesmo sem questões, refaça as verificações abaixo an
 
 Se faltar uma categoria, explicação, exceção decisiva ou base para resolver a variação, mantenha a cobertura pendente mesmo que todas as questões conhecidas tenham sido resolvidas. Corrija, renderize e confira de novo. Separe lacunas da aula de ambiguidades da questão. O verificador estrutural não substitui a leitura das fontes nem o teste na imagem.
 
+## Leia a aula inteira
+
+Antes de conferir as unidades separadamente, percorra a imagem na ordem proposta sem consultar o mapa. Simule o conhecimento inicial do público e registre onde o percurso se rompe.
+
+- **Abertura e hierarquia.** Explique o assunto central e sua utilidade a partir da abertura. É possível ver o conjunto das categorias antes de perder-se em detalhes? O essencial tem destaque sobre exceções e aprofundamentos?
+- **Continuidade.** Ao mudar de seção ou coluna, diga qual resultado, comparação ou dúvida leva ao passo seguinte. Nos itens paralelos, identifique a base comum de comparação. Se a ordem for arbitrária fora desses grupos, ou se o mesmo conceito recomeçar a cada caixa, reúna ou reordene as explicações. Confira se o problema surge no roteiro ou apenas na montagem.
+- **Integração.** Aplique os critérios da aula a uma situação nova que exija associar mais de uma ideia quando pertinente. Aponte as passagens que permitem chegar à conclusão. Se faltar um passo ou for preciso recorrer a conhecimento fora da base assumida, localize e corrija a lacuna. Compare a clareza do resultado com as referências didáticas consultadas.
+- **Documento integral.** Siga a hierarquia original. Verifique se a leitura permite ligar as definições, a regra aplicável, as condições, a exceção e sua consequência sem confundir a explicação do autor com a fonte.
+
+Registre em `percurso.leitura_observada` a evidência concreta do encadeamento final. Se um conjunto de blocos corretos ainda deixar o aluno sem entender a relação entre as partes, mantenha a entrega pendente. Após corrigir, refaça o percurso e confira as aplicações afetadas.
+
 ## Leia os títulos isoladamente
 
-No arquivo exportado, cubra mentalmente as ilustrações, os exemplos e o corpo de cada bloco. Leia apenas o título e, quando houver, seu subtítulo. Diga o que espera aprender e compare essa previsão com o conteúdo efetivo e o roteiro. Confira se os títulos permitem distinguir blocos vizinhos e localizar cada parte de uma sequência.
+No arquivo exportado, cubra mentalmente as ilustrações, os exemplos e o corpo de cada bloco. Leia apenas o título e, quando houver, seu subtítulo. Diga o que espera aprender e compare essa previsão com o conteúdo efetivo e o roteiro. Confira se os títulos permitem distinguir seções vizinhas e localizar cada parte de uma sequência. Aceite um título comum para uma explicação contínua. Não exija um cabeçalho por recorte técnico.
 
 Se for preciso conhecer o exemplo para identificar o assunto, se o título prometer outro conteúdo ou se omitir uma distinção central, registre o bloco como pendente. Corrija o título autoral ou complemente o título da fonte, preservando o original. Confira novamente a identificação, a legibilidade e as remissões na arte final antes de aprovar. A presença de texto no cabeçalho, por si só, não comprova essa verificação.
 
@@ -29,13 +40,13 @@ Compare o percurso observado com `ordem_leitura` e `pre_requisitos`. Registre a 
 
 ## Teste o ensino visual
 
-Para cada unidade substantiva, leia a imagem como aluno. Durante o teste, deixe de lado a fonte, o prompt e os parágrafos corridos. Mantenha rótulos, legendas, valores e anotações ligados aos objetos da cena. Responda à pergunta do mapa apontando para o que está **visível no arquivo**.
+Responda à pergunta de cada unidade usando apenas o arquivo final, sem consultar o prompt ou a fonte. Em definições, explicações e transições, aceite um parágrafo claro que permita reconstruir a ideia e usá-la. Para uma distinção linguística, por exemplo, confira se o texto identifica a expressão relevante no exemplo e explica seu efeito. Se a aprendizagem depender de uma relação visual, teste o desenho com seus rótulos e legendas, sem recorrer a parágrafos externos para suprir o que deveria estar visível.
 
 - **Contexto.** Identifique a quem ou a que o conjunto se aplica e onde valem condições e exceções comuns.
 - **Ações e comparações.** Mostre quem age, o que muda e qual evidência diferencia os casos. Em uma cena compartilhada, encontre uma contribuição identificável para cada unidade. Se um caso reaparecer, confira o mesmo objeto, critério, dado e resultado nas regiões em que forem retomados. Na auditoria de uma prancha existente, aceite um fluxo ou outra representação completa quando ele já ensinar as unidades do escopo.
 - **Decisões e ligações.** Siga a origem, a condição, o que passa e o destino de cada ligação. Confira alternativas, retornos, paralelismo e ações que podem atravessar várias etapas.
 
-Uma unidade explicitada só em um parágrafo fica parcial, ainda que tenha uma ilustração temática ao lado. No [exemplo da brinquedoteca](planejamento.md#exemplo-de-mapa-e-roteiro), a resposta sobre a liberação precisa estar no destino visível da caixa, e a consulta opcional precisa estar associada às duas etapas. Registre qual elemento falta e volte ao bloco que o deveria ensinar.
+Uma ilustração decorativa não demonstra uma relação visual necessária. No [exemplo da brinquedoteca](planejamento.md#exemplo-de-mapa-e-roteiro), a resposta sobre a liberação precisa estar no destino visível da caixa, e a consulta opcional precisa estar associada às duas etapas. Registre qual elemento falta e volte ao bloco que o deveria ensinar.
 
 ## Confira fidelidade, leitura e evidência
 
@@ -49,7 +60,7 @@ Em séries temáticas, [confira a série](serie.md#confira-a-série) antes de de
 
 ## Decida se a prancha está pronta
 
-Aprovação requer cada tópico substantivo localizado em seu bloco e evidência observada com estado **coberto** para cada unidade do escopo. Confirme também proporção, dimensões e codificação conforme as especificações aplicáveis. Em auditorias avulsas, avalie o formato do arquivo inspecionado e os requisitos do pedido. Em uma entrega final, o [exportador](producao.md#exporte-e-entregue) verifica os vínculos, estados e a versão auditada. A verificação do que a imagem ensina é feita na comparação visual com a fonte.
+Em aulas e documentos integrais, exija também aprovação na [leitura do conjunto](#leia-a-aula-inteira). A aprovação requer cada tópico substantivo localizado em seu bloco e evidência observada com estado **coberto** para cada unidade do escopo. Confirme também proporção, dimensões e codificação conforme as especificações aplicáveis. Em auditorias avulsas, avalie o formato do arquivo inspecionado e os requisitos do pedido. Em uma entrega final, o [exportador](producao.md#exporte-e-entregue) verifica os vínculos, estados e a versão auditada. A verificação do que a imagem ensina é feita na comparação visual com a fonte.
 
 Tópicos omitidos e unidades parciais, ausentes ou não verificadas deixam a produção pendente. Corrija, amplie ou subdivida a região, atualize o mapa e confira novamente o arquivo efetivo. Se persistir um impedimento concreto depois das alternativas viáveis, informe os localizadores afetados e a causa. Identifique como parcial uma prévia solicitada com pendências.
 

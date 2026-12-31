@@ -152,7 +152,47 @@ def conferir_abrangencia(mapa, unidades, erros, *, aula=False):
             vistos.add(uid)
 
 
-def conferir_mapa(mapa, *, aula=False):
+def conferir_percurso(mapa, erros, *, obrigatorio=False):
+    """Verifica o roteiro declarado sem inferir continuidade da imagem."""
+    if "percurso" not in mapa and not obrigatorio:
+        return
+    percurso = mapa.get("percurso")
+    if not isinstance(percurso, dict):
+        erros.append("Informe o objeto percurso com as seções da aula ou documento.")
+        return
+    exigir(percurso, ("objetivo", "sintese", "leitura_observada"), "Percurso", erros)
+    secoes = percurso.get("secoes")
+    if not isinstance(secoes, list) or not secoes:
+        erros.append("Informe pelo menos uma seção em percurso.secoes.")
+        return
+
+    sequencia = []
+    for numero, secao in enumerate(secoes, 1):
+        ref = f"Seção {numero}"
+        if not isinstance(secao, dict):
+            erros.append(f"{ref}: esperado um objeto.")
+            continue
+        campos = ("titulo", "aprendizagem")
+        if numero > 1:
+            campos += ("ligacao",)
+        exigir(secao, campos, ref, erros)
+        ids = secao.get("unidades")
+        if not isinstance(ids, list) or not ids or any(
+            not isinstance(item, str) or not item.strip() for item in ids
+        ):
+            erros.append(f"{ref}: indique os IDs das unidades ensinadas.")
+            continue
+        sequencia.extend(item.strip() for item in ids)
+
+    # A validação da ordem já verifica cobertura, unicidade e pré-requisitos.
+    ordem = mapa.get("ordem_leitura")
+    if isinstance(ordem, list) and sequencia != [
+        item.strip() if isinstance(item, str) else "" for item in ordem
+    ]:
+        erros.append("A sequência das seções do percurso diverge de ordem_leitura.")
+
+
+def conferir_mapa(mapa, *, aula=False, percurso=False):
     if not isinstance(mapa, dict):
         return ["O mapa precisa ser um objeto JSON."]
 
@@ -162,6 +202,7 @@ def conferir_mapa(mapa, *, aula=False):
     unidades = indexar(mapa, "unidades", erros)
     conferir_topicos_reconferidos(mapa, topicos, erros)
     conferir_aprendizagem(mapa, unidades, erros)
+    conferir_percurso(mapa, erros, obrigatorio=percurso)
     conferir_abrangencia(mapa, unidades, erros, aula=aula)
     substantivos = set()
 
@@ -252,13 +293,14 @@ def main():
     parser.add_argument("--destino", type=Path, help="Caminho da entrega final")
     parser.add_argument("--substituir", action="store_true", help="Substitui o destino autorizado")
     parser.add_argument("--aula", action="store_true", help="Exige o inventário teórico de uma aula temática")
+    parser.add_argument("--percurso", action="store_true", help="Exige o percurso de aprendizagem auditado")
     args = parser.parse_args()
     if args.substituir and args.destino is None:
         parser.error("--substituir requer --destino.")
 
     try:
         mapa = json.loads(args.mapa.read_text(encoding="utf-8-sig"))
-        erros = conferir_mapa(mapa, aula=args.aula)
+        erros = conferir_mapa(mapa, aula=args.aula, percurso=args.percurso)
         if erros:
             print("\n".join(erros), file=sys.stderr)
             return 1

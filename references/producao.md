@@ -2,31 +2,38 @@
 
 Em uma [série de aulas](serie.md#oriente-a-leitura), inclua no roteiro as orientações de abertura e as referências junto aos exemplos. Confira o texto visível dos códigos, nomes e blocos após montar cada imagem. Exporte e valide cada aula com seu próprio mapa. Mantenha as reservas pendentes até a conferência conjunta.
 
-## Gere e confira os blocos
+## Componha a aula inteira
 
-Organize a leitura do exemplo conhecido até a regra e sua aplicação. Mostre a pista decisiva no próprio exemplo e, se houver confusão provável, contraste dois casos que difiram nessa pista. Apresente o significado e a função de símbolos e abreviações antes de depender deles. Uma legenda ao lado funciona quando o percurso começa por ela. Em colunas ou ramificações, posicione a explicação comum antes da divisão ou repita o mínimo em cada entrada independente. No piloto, teste uma passagem entre fundamento e aplicação.
+Parta do [percurso](planejamento.md#construa-o-percurso-da-aula) e do mapa. Defina a abertura, as relações principais e o fechamento. Reserve o maior destaque para a ideia central. Varie a apresentação conforme o ensino exigir. Use parágrafos para explicações, categorias paralelas em listas ou tabelas, exemplos anotados para análises, fluxos para decisões. Preserve espaços que indiquem agrupamento. Evite uma grade uniforme de cartões que dê o mesmo peso a regras, ressalvas e comentários.
 
-1. Parta de um [mapa de cobertura conferido](planejamento.md#use-um-mapa-de-cobertura). Vincule cada imagem de trabalho ao identificador do seu bloco. Em fontes extensas, organize a produção em lotes de imagens separadas e mantenha o mapa de todo o escopo e a continuidade do caso.
-2. Peça ao **ImageGen uma imagem completa por bloco**, com o título do tópico e a numeração da fonte, quando houver. Nos blocos de continuação, repita esse localizador e indique a ordem de leitura. Comece o prompt com o que o leitor deve conseguir explicar. Especifique, por unidade, quem ou o que aparece, em que estado, o que muda e quais ligações e condições precisam estar visíveis. Inclua os textos exatos junto dos objetos, setas, células ou marcas que eles identificam. Se uma cena compartilhar várias unidades do tópico, inclua o contexto comum e a evidência distinta de cada uma. Oriente o ImageGen a manter convenções de símbolos e cores entre blocos e a distinguir condições com rótulos ou formas.
-3. Em pranchas densas, monte primeiro um piloto de um trecho que contenha uma dificuldade real, como uma enumeração com condição compartilhada, uma exceção ou uma passagem de responsabilidade. Use os rótulos e a composição pretendidos e confira no zoom de leitura. Aplique o [teste de ensino visual](auditoria.md#teste-o-ensino-visual) a cada unidade do piloto, inclusive às alternativas. Se alguma resposta depender do texto corrido ou se os detalhes perderem legibilidade, corrija ou subdivida o trecho e teste novamente antes de repetir a abordagem.
-4. Confira o bloco gerado contra o roteiro. Inclua o título e o eventual subtítulo nessa conferência. Ao subdividir o conteúdo, identifique o aprendizado de cada parte além de indicar a sequência. Se um rótulo, valor, objeto ou ligação divergir, peça uma correção localizada no ImageGen. Se a densidade estiver impedindo a geração fiel, subdivida o bloco preservando as unidades e gere as partes no ImageGen. Faça cada parte trazer o contexto necessário à leitura e mantenha na mesma composição as condições e ligações que precisam ser lidas juntas.
+Em pranchas densas, monte um piloto que atravesse uma transição importante, como a passagem de uma regra para sua exceção. Confira se a conclusão anterior prepara o que vem depois. Teste uma região de detalhe no zoom de leitura e o conjunto reduzido para verificar a hierarquia. Corrija o modelo antes de multiplicá-lo.
+
+## Produção em alta resolução com ImageGen
+
+1. Planeje uma tela única no tamanho final. Divida-a em tantas regiões de geração quanto forem necessárias para manter textos, figuras e detalhes nítidos na escala de leitura. Calcule a área de cada região na montagem. Se uma geração única perder resolução, faça várias gerações separadas em escala suficiente. Ampliar uma imagem de baixa resolução não recupera detalhes.
+2. Fixe uma referência comum de tipografia, tamanhos, cores, margens, fundo, alinhamentos e símbolos. Planeje os encaixes em áreas de respiro. Mantenha juntas as condições e as saídas que dependem delas. Se uma explicação passar de uma região para outra, combine previamente o término e a retomada. Não corte palavras, setas ou exemplos a meio. Evite repetir cabeçalhos e criar bordas só para disfarçar emendas.
+3. Gere **cada região separadamente no ImageGen**, com todos os seus elementos, inclusive texto, cabeçalhos, símbolos e rótulos. Informe composição global, posição, vizinhança, conteúdo exato, escala e o que deve ser reconhecido ou comparado. Uma região pode reunir vários conceitos relacionados. Uma seção extensa pode usar várias regiões. Registre as correspondências na área de trabalho.
+4. Confira texto, acentos, valores, relações e escala contra o roteiro. Corrija ou regenere a região no ImageGen se necessário. Se a densidade impedir a fidelidade, divida novamente. Use ferramentas de montagem para alinhar e reunir as partes no PNG mestre sem deformação nem perda de detalhe. Inspecione as junções montadas em busca de saltos de estilo, cortes, lacunas, duplicações ou mudanças de escala. Refaça as partes afetadas até que a leitura seja contínua.
+
+## Produção vetorial nativa
+
+Quando o usuário pedir SVG, componha diretamente no sistema de coordenadas do arquivo. Use texto selecionável, formas e diagramas editáveis, com grupos identificáveis e dimensões ou viewBox coerentes. Evite dependências externas e não encapsule uma imagem rasterizada como substituta da arte vetorial. A produção pode ocorrer em uma única composição. Não exija ImageGen, PNG mestre nem conversão para JPG. Valide o XML, renderize o SVG e confira quebras, fontes, acentos, cortes, sobreposições, links internos quando houver e leitura nas junções. Use renderizações auxiliares só para conferência.
 
 ## Monte e revise
 
-- Reúna os blocos em uma única tela na ordem da fonte ou do percurso solicitado. Preserve a identidade visual de cada tópico e a hierarquia dos cabeçalhos. Conserve resolução, proporções, ordem de leitura e respiro. Use áreas proporcionais à complexidade e gere no ImageGen os cabeçalhos de grupo e as faixas necessários.
-- Abra a prancha montada. Registre no mapa o que foi observado. Corrija unidades parciais ou ausentes nos blocos correspondentes com o ImageGen, monte a nova versão e confira os encaixes com as regiões vizinhas.
+Abra a composição completa no formato de entrega. Confira o percurso, inclusive entre colunas, e cada explicação no zoom de leitura. Registre as evidências no mapa. Após alterações, confira também os trechos vizinhos, as remissões e as conclusões dependentes. Use a mesma técnica de produção para corrigir as partes afetadas.
 
 ## Exporte e entregue
 
-- Exporte um **arquivo de conferência na área de trabalho** a partir da montagem. Use JPG a partir do PNG mestre por padrão e siga o formato solicitado.
+- Exporte um **arquivo de conferência na área de trabalho** a partir da montagem. Na produção raster, use JPG a partir do PNG mestre por padrão. Respeite o formato solicitado.
 - Para compatibilidade com Firefox, exporte **JPEG sequencial** (*baseline*, marcador SOF0), sRGB, 8 bits por canal, alta qualidade e sem modo progressivo. Para **PNG**, use imagem estática em sRGB, 8 bits por canal, sem entrelaçamento no IHDR. Preserve o alfa quando necessário. Teste a abertura no navegador quando solicitado.
 - Aplique o [critério de entrega](auditoria.md#decida-se-a-prancha-está-pronta) ao arquivo de conferência. Confira dimensões, codificação e legibilidade no zoom de leitura e registre sua soma SHA‑256 no mapa após a auditoria. Se alterar o arquivo, confira novamente as regiões afetadas e atualize a soma.
-- Para uma entrega final, execute o [exportador](../scripts/entregar_prancha.py) com o mapa, o arquivo auditado e o caminho final. O exportador verifica os vínculos e estados do mapa, confere a soma e grava uma cópia idêntica. Se apontar pendências, resolva-as no mapa ou na arte conforme a causa e repita a conferência. Use `--destino` na entrega final. Sem essa opção, o script roda a verificação sem gravar. Use `--substituir` quando o usuário tiver pedido substituir o arquivo existente.
+- Em aulas e documentos integrais, informe `--percurso` na verificação e na entrega. Em qualquer entrega final, execute o [exportador](../scripts/entregar_prancha.py) com o mapa, o arquivo auditado e o caminho final. O exportador verifica os vínculos e estados do mapa, confere a soma e grava uma cópia idêntica. Se apontar pendências, resolva-as no mapa ou na arte conforme a causa e repita a conferência. Use `--destino` na entrega final. Sem essa opção, o script roda a verificação sem gravar. Use `--substituir` quando o usuário tiver pedido substituir o arquivo existente.
 
   Para aulas sobre um tema, use sempre `--aula`, inclusive na verificação sem gravação e quando não houver questões. Omita essa opção em trabalhos de outro tipo, como a apresentação fiel de um documento.
 
   ```text
-  python <pasta-da-skill>/scripts/entregar_prancha.py mapa.json prancha-conferida.jpg --aula --destino prancha-final.jpg
+  python <pasta-da-skill>/scripts/entregar_prancha.py mapa.json prancha-conferida.jpg --aula --percurso --destino prancha-final.jpg
   ```
 
 - Entregue o mapa quando solicitado. Preserve a versão entregue, o mestre, os blocos usados e o mapa. Mantenha o original fornecido separado de qualquer revisão, salvo pedido de substituição. Limpe temporários descartados dentro do projeto ativo, com os caminhos conferidos.
@@ -54,3 +61,24 @@ Use um JSON UTF-8. Na primeira passagem pelo corpo da fonte, preencha `topicos` 
 - `unidades`: `id`, `topico`, `localizador`, `pergunta`, `resposta`, `bloco` e `evidencia_planejada`. Na auditoria, preencha `estado` com os termos definidos em [Auditoria](auditoria.md#confira-fidelidade-leitura-e-evidência). Para uma unidade coberta, registre `regiao` e `evidencia_observada` no arquivo exportado. Para uma exclusão autorizada, registre `justificativa` e dispense o bloco e a evidência planejada.
 - `topicos_reconferidos`: lista de IDs levantados na segunda passagem pelo corpo da fonte, com IDs novos para os tópicos encontrados nessa passagem. Registre a lista antes de confrontá-la com `topicos`. Inclua os agrupadores e as exclusões conferidas.
 - `arquivo_auditado_sha256`: soma de 64 caracteres hexadecimais do arquivo de conferência. A soma identifica a versão efetivamente auditada. Em PowerShell, obtenha o valor com `(Get-FileHash -Algorithm SHA256 -LiteralPath "prancha-conferida.jpg").Hash`.
+
+
+## Registre o percurso
+
+No mapa de aulas e documentos integrais, inclua o objeto `percurso`. Mantenha o inventário e os vínculos originais. Use `--aula --percurso` para aula temática e apenas `--percurso` para documento integral. Mapas antigos podem ser consultados sem essa opção. Para nova entrega, reconstitua a sequência da leitura real.
+
+```json
+{
+  "percurso": {
+    "objetivo": "Explicar por que o verbo muda de número na transformação para a passiva.",
+    "secoes": [
+      {"titulo": "Objeto direto na voz ativa", "aprendizagem": "Localizar o termo que completa o verbo sem preposição obrigatória.", "unidades": ["objeto"]},
+      {"titulo": "Sujeito e flexão na voz passiva", "ligacao": "O objeto já identificado passa a sujeito na transformação.", "aprendizagem": "Justificar a flexão a partir do novo sujeito.", "unidades": ["passiva", "flexao"]}
+    ],
+    "sintese": "Aplicar a transformação a um novo par de frases no singular e no plural.",
+    "leitura_observada": "A comparação final retoma o objeto da primeira frase e destaca a mudança de número no auxiliar e no particípio da passiva."
+  }
+}
+```
+
+Registre `ligacao` a partir da segunda seção. Em seções paralelas, indique o critério comum. Não é obrigatório exibir esses campos como caixas ou títulos na arte. Liste cada unidade no ponto em que foi ensinada, uma única vez, mesmo que reapareça na síntese. A concatenação das listas deve reproduzir `ordem_leitura`. Em uma aula curta, uma seção pode bastar. Preencha `leitura_observada` só após auditar a imagem inteira. O exportador confere estrutura e ordem declaradas, sem avaliar clareza ou substituir a leitura.

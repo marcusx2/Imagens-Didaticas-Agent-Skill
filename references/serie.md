@@ -15,6 +15,8 @@ Para vários tópicos numa única imagem, faça a mesma análise entre blocos e 
 
 ## Oriente a leitura
 
+Cada aula precisa de um percurso interno mesmo quando pertence a uma série. Abra com a ideia central e a orientação de estudo. Insira a aplicação recebida de outra aula onde o leitor já tiver os fundamentos para entendê-la. Não transforme as reservas em uma sequência de apêndices soltos. Confira se as remissões permitem voltar ao raciocínio sem perder o ponto de partida. Quando a integração alterar uma explicação, revise também as transições em torno dela e os usos dependentes.
+
 Na abertura, indique os pré-requisitos em ordem de estudo com código, nome e a habilidade que o leitor deve trazer. Separe consultas opcionais. Omita listas vazias. Perto do primeiro uso, recorde o critério essencial, identifique a pista no exemplo e mostre o efeito local. Indique onde estudar a explicação completa, com aula e bloco verificáveis. Use texto legível mesmo sem links. Só afirme que a explicação está disponível depois de conferi-la.
 
 Uma aula futura pode ser planejada primeiro ou produzida depois. Se ainda faltar o destino, registre a pendência internamente e explique o suficiente na origem para o aluno avançar. Em entregas parciais, identifique material previsto como tal. Se duas aulas exigirem uma à outra, ensine a base em uma delas com exemplo independente e reveja a ordem. Permita consultas opcionais recíprocas somente quando o aprendizado funcionar sem elas.

@@ -31,7 +31,7 @@ Para estudar em qualquer ordem, peça “Quero imagens independentes, sem refer�
 
 > Use $imagens-didaticas para explicar a norma anexa na íntegra. Preserve a numeração das seções e mostre como aplicar os requisitos e suas exceções.
 
-Envie o documento completo e indique a edição desejada. A skill segue a estrutura da fonte e explica todo o conteúdo substantivo, incluindo definições, alíneas, condições, exceções, notas, figuras, tabelas e anexos informativos e normativos. Cada tópico com conteúdo próprio recebe um bloco. A prancha distingue obrigações, recomendações e permissões.
+Envie o documento completo e indique a edição desejada. A skill segue a estrutura da fonte e explica todo o conteúdo substantivo, incluindo definições, alíneas, condições, exceções, notas, figuras, tabelas e anexos informativos e normativos. Cada tópico substantivo pode ser localizado pela estrutura original. A explicação mostra como as partes se relacionam. A prancha distingue obrigações, recomendações e permissões.
 
 Você pode enviar questões para orientar os exemplos. Mesmo as seções sem questões recebem cobertura integral. Se alguma parte estiver ausente ou ilegível, a skill informa o que ficou sem verificação.
 
@@ -39,11 +39,19 @@ Você pode enviar questões para orientar os exemplos. Mesmo as seções sem que
 
 ## Como a skill trabalha
 
-Os títulos indicam o que você vai aprender em cada bloco. Quando um título da fonte é genérico, a prancha conserva o original e acrescenta um subtítulo que explica o assunto.
+Os títulos indicam o que você vai aprender em cada seção. Quando um título da fonte é genérico, a prancha conserva o original e acrescenta um subtítulo que explica o assunto.
 
 Informe o que o aluno já conhece, se souber. A skill identifica os conhecimentos necessários e apresenta cada conceito antes de pedir que o leitor o aplique. Por exemplo, uma prancha sobre porcentagem pode mostrar primeiro o que representa o total de 100% e depois comparar dois descontos calculados sobre bases diferentes.
 
-O padrão é uma prancha detalhada. O [planejamento](references/planejamento.md) inventaria os tópicos e liga cada ensinamento da fonte à sua evidência visual. Na [produção](references/producao.md), o ImageGen gera separadamente o bloco de cada tópico substantivo. A montagem reúne os blocos em uma única imagem. A [auditoria](references/auditoria.md) confere a cobertura no arquivo exportado, e o exportador da skill libera para entrega a versão auditada.
+A skill [planeja a aula](references/planejamento.md#construa-o-percurso-da-aula) antes da imagem. Em uma aula sobre gêneros textuais, por exemplo, você pode comparar uma notícia e um convite sobre a mesma feira. Depois de identificar a finalidade de cada texto, fica mais fácil entender como um convite pode contar uma história e continuar sendo um convite.
+
+Se tiver um material que ensina bem o assunto, envie o link ou arquivo e diga o que gostou na explicação. A skill pode usar a sequência e os exemplos como referência didática. A [revisão](references/auditoria.md#leia-a-aula-inteira) verifica se a aula inteira permite aplicar o que foi aprendido em uma situação nova.
+
+## Formato da imagem
+
+Por padrão, você recebe uma prancha detalhada em JPG. Para preservar a resolução, o ImageGen produz partes da composição separadamente. A [montagem](references/producao.md#produção-em-alta-resolução-com-imagegen) reúne tudo em uma única imagem contínua. Uma mesma explicação pode atravessar várias partes.
+
+Para ampliar a aula e selecionar o texto, peça **SVG vetorial nativo**. O desenho e os textos são produzidos diretamente nesse formato.
 
 ## Exemplos de pedidos
 
